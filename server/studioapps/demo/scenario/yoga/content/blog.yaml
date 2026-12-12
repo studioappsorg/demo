@@ -1,0 +1,145 @@
+# The studio's blog (Pages): eight posts in three categories. `days` is how long ago it went up.
+posts:
+  - slug: what-to-expect-at-your-first-class
+    title: "What to expect at your first yoga class"
+    category: Beginners
+    tags: [beginners, first class]
+    by: priya
+    days: 150
+    summary: "Nervous about your first class? Here's exactly what happens, from the door to the last rest."
+    body: |
+      Most people are a little nervous before their first class. That's normal, and it passes quickly.
+
+      ## Before you arrive
+
+      Book a place online or through the app. Wear something you can move in, and eat lightly an
+      hour or two before. Bring water. We have mats, blocks, straps and bolsters, so you don't need
+      to buy anything.
+
+      ## When you get here
+
+      Come ten minutes early. Tell the instructor it's your first class, and mention any injuries or
+      conditions. They'll suggest where to put your mat and keep an eye out for you.
+
+      ## In class
+
+      Classes start with a few minutes of breathing, move through standing and seated poses, and end
+      with a long rest lying down. Nobody is watching you, and nobody expects you to touch your toes.
+      Rest whenever you like: child's pose is always allowed.
+
+      ## Afterwards
+
+      You might feel loose, calm or a little tired. Drink some water. Most people find the second
+      class easier than the first, and the third easier still.
+
+  - slug: choosing-your-first-class
+    title: "Which class should I start with?"
+    category: Beginners
+    tags: [beginners, timetable]
+    by: alex
+    days: 120
+    summary: "Gentle Hatha, Vinyasa, Yin, Power… a plain guide to our timetable for newcomers."
+    body: |
+      Our timetable has seven kinds of class. If you're new, start with **Gentle Hatha** (Monday,
+      Wednesday and Friday at 9:30) or **Hatha**. Both go slowly, explain every pose and leave time to
+      ask questions.
+
+      Once you know the basics, try **Vinyasa**, where the poses flow together with the breath. **Power**
+      is our strongest class: come when you've been practising for a while.
+
+      **Yin** and **Restorative** are slow and quiet, with long, supported holds. They suit everyone,
+      including complete beginners, and are lovely at the end of a busy week.
+
+      **Pregnancy** yoga is for every trimester; ask your midwife or doctor first.
+
+  - slug: props-are-not-cheating
+    title: "Props aren't cheating"
+    category: Beginners
+    tags: [props, alignment]
+    by: mei
+    days: 95
+    summary: "Blocks, straps and bolsters make poses safer and often deeper. Here's how to use them."
+    body: |
+      A block under your hand in triangle pose doesn't make it easier: it makes it *right*. It lets your
+      spine stay long instead of collapsing towards the floor.
+
+      - **Blocks** bring the floor closer.
+      - **Straps** lengthen your arms, in seated forward folds and shoulder stretches.
+      - **Bolsters and blankets** support you in Yin and Restorative, so you can let go.
+
+      Everyone uses them, teachers included. Pick some up on your way in.
+
+  - slug: breathing-for-busy-days
+    title: "Three breathing exercises for busy days"
+    category: Practice
+    tags: [breathing, stress]
+    by: mei
+    days: 80
+    summary: "You don't need a mat or twenty minutes. Three short breathing practices you can do anywhere."
+    body: |
+      **Longer out-breaths.** Breathe in for a count of four and out for six. Ten rounds slow your heart
+      rate and settle the mind.
+
+      **Box breathing.** In for four, hold for four, out for four, hold for four. Useful before a
+      meeting or a difficult conversation.
+
+      **Three-part breath.** Breathe into the belly, then the ribs, then the chest, and let it go in
+      the opposite order. This is the breath we use at the start of most classes.
+
+  - slug: a-ten-minute-morning-practice
+    title: "A ten-minute morning practice"
+    category: Practice
+    tags: [home practice, mornings]
+    by: sam
+    days: 55
+    summary: "Five poses, two minutes each, to wake up your body before work."
+    body: |
+      1. **Child's pose**: two minutes, breathing into your back.
+      2. **Cat and cow**: move with the breath for a minute or two.
+      3. **Downward-facing dog**: pedal your heels, then hold.
+      4. **Low lunge**: a minute each side.
+      5. **Mountain**: stand tall, close your eyes, and take ten slow breaths.
+
+      Do it every day for a week and notice the difference. The Pose Library (free with any class
+      pack) has every one of these, with easier versions.
+
+  - slug: yin-for-the-winter
+    title: "Why Yin is perfect for winter"
+    category: Practice
+    tags: [yin, seasons]
+    by: rafael
+    days: 30
+    summary: "Long holds, warm blankets and a quiet room: what Yin does and why it suits the colder months."
+    body: |
+      Yin targets the deep connective tissues around the joints with long, passive holds of three to
+      five minutes. It's the opposite of a strong flow class, and a perfect partner for one.
+
+      In the colder months, when bodies feel stiff and evenings are dark, a slow class is often what we
+      need most. Bring warm layers: you'll cool down as you rest.
+
+  - slug: welcome-hannah
+    title: "Welcome, Hannah"
+    category: Studio news
+    tags: [team]
+    by: alex
+    days: 70
+    summary: "Hannah Lee joins us as our relief instructor, covering classes when someone's away."
+    body: |
+      We're delighted to welcome Hannah Lee to the studio. Hannah teaches Vinyasa, Hatha and Yin, and
+      will cover classes whenever one of our regular instructors is away, so classes go ahead.
+
+      You'll see her name on the timetable now and then. Say hello!
+
+  - slug: workplace-yoga
+    title: "Yoga at work, now on Thursdays"
+    category: Studio news
+    tags: [workplace yoga]
+    by: tom
+    days: 12
+    summary: "Our workplace sessions come to your office for an hour at lunchtime. Here's how they work."
+    body: |
+      Tom now teaches our workplace sessions on Thursdays at 12:30. We bring the mats and the
+      instructor; you bring a meeting room and up to fifteen people.
+
+      Sessions run weekly or fortnightly, and suit every level. Ask about it on our
+      [Workplace Yoga](/workplace-yoga) page.
