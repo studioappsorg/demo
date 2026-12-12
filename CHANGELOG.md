@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3
+
+- Priya, the studio manager, is a **Manager** in Bookings (0.22.0 and later): she sees and runs
+  everyone's bookings and classes, and books from Who's free. The rest of the team see everyone's
+  calendar too, through Bookings' team calendar.
+
 ## 0.2.2
 
 - The website's prices link to Members' real pack pages (`/members/my/p/<slug>`); they pointed at
