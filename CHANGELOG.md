@@ -13,4 +13,12 @@
   with a waiting list) are written in on top.
 - **The nightly reset**, once a day at the chosen time in the business's time zone.
 - **The mail sink** setup (`sink/`): Mailpit, accepting mail and never delivering it.
-- Needs StudioHub 0.10.0 or later. App exporters arrive with each app's demo loader.
+- **Sample data for every app**, each in a documented format (`docs/formats/`): Contact (people,
+  companies, deals, activities, sequences), Ledger (a year of double-entry books built through
+  Ledger itself), Members (packs, orders, downloads), Bookings (team, rooms, timetable, sessions,
+  places, appointments), Forms (four forms and six months of answers), Campaign (lists, six months
+  of newsletters, bounces and unsubscribes), Pages (the studio's website and blog, and six months
+  of visits) and Inbox (a shared hello@ and two months of mail). Groups joins when it ships.
+- Needs StudioHub 0.10.1 or later, and these app versions (older ones are skipped): Contact 0.5.0,
+  Ledger 0.20.0, Members 0.5.0, Bookings 0.21.0, Forms 0.17.0, Campaign 0.17.0, Pages 0.34.0 and
+  Inbox 0.4.0.

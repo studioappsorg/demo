@@ -7,12 +7,12 @@ threads:
   - mailbox: hello
     subject: Workplace yoga for our team
     messages:
-      - { from: coastline, at: [62, "09:12"], body: "Hi,\n\nWe're an engineering firm in West Perth with about 14 staff. We'd love a weekly yoga session in our boardroom at lunchtime. Is that something you do, and roughly what would it cost?\n\nThanks,\nMegan Price\nOffice Manager, Coastline Engineering" }
-      - { from: us, at: [62, "11:40"], body: "Hi Megan,\n\nYes, we'd love to. Tom runs our workplace sessions: an hour, weekly or fortnightly, for up to fifteen people, with mats provided. It's $180 a session plus GST, invoiced monthly.\n\nWould a trial session help the team decide?\n\nPriya\nSwan River Yoga" }
-      - { from: coastline, at: [60, "14:03"], body: "A trial would be great. Could Tom do a Thursday at 12:30? The boardroom is free then." }
-      - { from: us, at: [59, "08:55"], body: "Thursday 12:30 works. Tom will arrive at 12:15 to set up. See you then!" }
-      - { from: coastline, at: [52, "16:20"], body: "The team loved it. Can we go weekly from next month? Please send the paperwork through.\n\nMegan" }
-      - { from: us, at: [51, "10:05"], body: "Wonderful! I've sent the first invoice through and booked Tom in every Thursday. Thanks Megan." }
+      - { from: coastline, at: [40, "11:02"], body: "Hi,\n\nWe're an engineering firm in Fremantle with about a dozen staff. We'd love some yoga in our boardroom at lunchtime. Is that something you do, and roughly what would it cost?\n\nThanks,\nMegan Price\nOffice Manager, Coastline Engineering" }
+      - { from: us, at: [38, "10:20"], body: "Hi Megan,\n\nYes, we'd love to. Tom runs our workplace sessions: on site, up to fifteen people, mats provided. I've sent you a quote for eight weekly sessions at $300 each.\n\nPriya\nSwan River Yoga" }
+      - { from: coastline, at: [36, "14:03"], body: "Thanks! Could we do Thursdays? The boardroom is free at 12:30." }
+      - { from: us, at: [35, "08:55"], body: "Thursdays at 12:30 suit Tom. I'll give you a call to sort out the details." }
+      - { from: coastline, at: [31, "16:20"], body: "Great, we'll go ahead. Please send the invoice through.\n\nMegan" }
+      - { from: us, at: [30, "10:05"], body: "Wonderful! The invoice is on its way: half now and the rest after the fourth session. Tom will be there from 12:15 on the first Thursday." }
   - mailbox: hello
     subject: First class nerves
     messages:
@@ -71,7 +71,7 @@ threads:
     subject: My pack has expired — can I still book?
     messages:
       - { from: grace, at: [55, "08:15"], body: "Hi, I tried to book but it says my pack has expired. Do I need to buy a new one?" }
-      - { from: us, at: [55, "09:20"], body: "Hi Grace, yes, your 5-class pack ran out last month. Any new pack opens booking straight away, and your downloads too. We'd love to see you back!" }
+      - { from: us, at: [55, "09:20"], body: "Hi Grace, yes, your pack has run out. Any new pack opens booking straight away, and your downloads too. We'd love to see you back!" }
   - mailbox: hello
     subject: Website enquiry form
     messages:
@@ -110,9 +110,9 @@ threads:
       - { from: lena, at: [21, "15:30"], body: "Could we get two more bolsters for the small studio? The Pregnancy class is full most weeks now." }
       - { from: us, at: [21, "16:10"], body: "Good idea, I'll add them to the next Zen Supply order." }
   - mailbox: priya
-    subject: Thursdays at Coastline
+    subject: First session at Coastline
     messages:
-      - { from: tom, at: [50, "14:15"], body: "Coastline went really well. Thursdays at 12:30 suit me every week. I've moved my Wednesday class so there's no clash." }
+      - { from: tom, at: [22, "14:15"], body: "Coastline went really well: 11 came. The room's small, so I'll take 12 mats from now on." }
   - mailbox: priya
     subject: Summer timetable
     seen: false
@@ -132,8 +132,8 @@ threads:
   - mailbox: jordan
     subject: Coastline Engineering billing
     messages:
-      - { from: priya, at: [51, "10:10"], body: "Coastline are going weekly: Tom every Thursday, $180 a session plus GST, invoiced monthly. Could you set up the repeating invoice?" }
-      - { from: us, at: [51, "13:45"], body: "Done. It goes out on the 1st of each month." }
+      - { from: priya, at: [31, "16:40"], body: "Coastline accepted the quote: eight Thursdays at $300. Could you invoice it? They'll pay half now and half after the fourth session." }
+      - { from: us, at: [30, "09:30"], body: "Done, the invoice has gone out. I'll keep an eye out for the first half." }
   - mailbox: jordan
     subject: Cleaning invoice
     seen: false
