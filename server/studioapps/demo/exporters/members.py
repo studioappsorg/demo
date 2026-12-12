@@ -12,7 +12,7 @@ import yaml
 from .. import scenario
 from ..config import Settings
 from ..world import World
-from . import iso
+from . import iso, pack_slug
 
 
 def _sections(markdown: str) -> list[tuple[str, str]]:
@@ -43,8 +43,7 @@ def export(w: World, settings: Settings) -> dict[str, Any]:
     products = []
     for pack in packs.values():
         products.append({
-            "key": f"pack-{pack['key']}", "name": pack["name"], "slug": pack["key"].replace("_", "-") + "-pack"
-            if pack["key"] != "unlimited" else "unlimited-month", "type": "membership",
+            "key": f"pack-{pack['key']}", "name": pack["name"], "slug": pack_slug(pack["key"]), "type": "membership",
             "summary": pack["about"],
             "description": f"{pack['about']}\n\nBook classes with your credits in Bookings. Opens Yoga Basics and the"
             " Pose Library while it lasts.",

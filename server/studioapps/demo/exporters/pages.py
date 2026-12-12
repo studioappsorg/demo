@@ -17,7 +17,7 @@ import yaml
 from .. import scenario
 from ..config import Settings
 from ..world import World
-from . import iso
+from . import iso, pack_slug
 
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 DAY_NAMES = dict(zip(DAYS, ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], strict=True))
@@ -146,7 +146,8 @@ def _template(w: World, posts: list[dict[str, Any]], quotes: list[str]) -> dict[
         {"component": "core/cta", "values": {
             "heading": "Your first three classes: $39",
             "text": "The Intro pack gives you three weeks to find the classes you like.",
-            "buttons": [{"label": "Get the Intro pack", "link": "/members/p/intro-pack", "style": "primary"}]}},
+            "buttons": [{"label": "Get the Intro pack", "link": f"/members/my/p/{pack_slug('intro')}",
+                         "style": "primary"}]}},
     ], w)  # fmt: skip
 
     days: dict[str, list[str]] = {d: [] for d in DAYS}
@@ -187,7 +188,7 @@ def _template(w: World, posts: list[dict[str, Any]], quotes: list[str]) -> dict[
                            {"text": "Any class on the timetable"},
                            {"text": "Yoga Basics and the Pose Library"}]
                           + ([{"text": "Once per person"}] if p.get("once") else []),
-                "button": "Buy", "link": f"/members/p/{p['key'].replace('_', '-')}-pack",
+                "button": "Buy", "link": f"/members/my/p/{pack_slug(p['key'])}",
                 "featured": p["key"] == "ten",
             } for p in packs],
             "note": "Prices include GST. Packs can't be shared or refunded once a class is booked."}},

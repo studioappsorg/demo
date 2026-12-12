@@ -184,3 +184,15 @@ def test_every_app_that_builds_as_someone_knows_who(settings: Settings) -> None:
     for slug in ("contact", "ledger", "pages", "inbox"):
         staff = apps[slug]["records"]["staff"]
         assert staff and staff[0]["key"] == "priya", slug
+
+
+def test_the_website_links_to_real_members_pages(settings: Settings) -> None:
+    """Prices link to Members' public pack pages (/members/my/p/<slug>), for packs Members has."""
+    apps = run(settings)["apps"]
+    slugs = {p["slug"] for p in apps["members"]["records"]["products"]}
+    text = str(apps["pages"]["records"]["site"]["template"])
+    import re
+
+    links = set(re.findall(r"/members/[a-z/-]+", text))
+    assert links and all(link.startswith("/members/my/p/") for link in links), links
+    assert {link.removeprefix("/members/my/p/") for link in links} <= slugs

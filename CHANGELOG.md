@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2
+
+- The website's prices link to Members' real pack pages (`/members/my/p/<slug>`); they pointed at
+  `/members/p/…`, which doesn't exist.
+- The Demo screen's logins say where members sign in: `/members/my/signin`.
+
 ## 0.2.1
 
 - **Ledger loads on a real server.** Its document now names the staff who sign in (the studio's
