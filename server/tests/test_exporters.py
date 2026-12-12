@@ -39,3 +39,23 @@ def test_contact(settings: Settings) -> None:
     assert {s["key"] for s in doc["staff"]} == {"priya", "jordan"}
     won = [d for d in doc["deals"] if d["stage"] == "won" and d["key"] == "deal-coastline"]
     assert won and won[0]["value"] == "2400.00"
+
+
+def test_ledger(settings: Settings) -> None:
+    doc = run(settings)["apps"]["ledger"]["records"]
+    contacts = {c["key"] for c in doc["contacts"]}
+    items = {i["key"] for i in doc["items"]}
+    for kind in ("invoices", "bills", "quotes"):
+        for d in doc[kind]:
+            assert d["contact"] in contacts, d["key"]
+            for line in d["lines"]:
+                assert line.get("item") in (None, *items)
+                assert line.get("item") or line.get("account"), d["key"]
+            for payment in d.get("payments", []):
+                assert payment["date"] >= d["date"], d["key"]
+    # Pack sales: every order this year is in an invoice or a monthly summary.
+    assert any(i["key"].startswith("inv-online-") for i in doc["invoices"])
+    assert any(i["key"].startswith("inv-order-") for i in doc["invoices"])
+    assert doc["organisation"]["country"] == "AU" and doc["lock_through"] < doc["bank"]["since"]
+    repeat = doc["repeats"][0]["document"]
+    assert any(b["key"] == repeat for b in doc["bills"])
