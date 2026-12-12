@@ -24,6 +24,8 @@ Conventions in every format:
 - **People** are referred to by key. A staff member's key is in `people` when they sign in;
   everyone else (members, customers) is a record in the app that keeps people, and other apps
   give the same key so the loaders can match them (Contact's `refs` carry the IDs).
+- `records.staff`, where a format has it, lists the staff who sign in (`{key, name, email}`), so an
+  app can know them before StudioHub's own update about them arrives.
 - A loader answers `{"ids": {key: id}, "counts": {"<what>": n}, "warnings": []}`.
 
 Apps with a format so far: none yet; each arrives with the app's loader (Demo-Design §12, D5–D12).

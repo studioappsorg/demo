@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo</title>
+<link rel="icon" href="static/icon.svg">
+<link rel="stylesheet" href="static/demo.css">
+<script src="/_hub/look.js"></script>
+<script src="/_hub/bar.js" defer></script>
+<script src="static/demo.js" defer></script>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <h1>Demo</h1>
+    <p class="lede">Fills every app in this account with a sample business, for a demo or a trial.</p>
+  </header>
+  <div class="grid">
+    <section class="panel" id="business">
+      <h2>The sample business</h2>
+      <p id="business-line" class="muted">Loading…</p>
+      <ol class="checks" id="checks"></ol>
+      <div class="actions" id="actions"></div>
+      <p class="note" id="action-note"></p>
+    </section>
+    <section class="panel" id="apps">
+      <h2>Apps</h2>
+      <table class="list"><thead><tr><th>App</th><th>Sample data</th></tr></thead><tbody id="app-rows"></tbody></table>
+    </section>
+    <section class="panel" id="logins">
+      <h2>Demo logins</h2>
+      <p class="muted">Give these to anyone trying the demo. Your own login stays private.</p>
+      <table class="list"><thead><tr><th>Who</th><th>Email</th><th>Signs in at</th></tr></thead><tbody id="login-rows"></tbody></table>
+      <p>Password for all of them: <code id="password"></code></p>
+    </section>
+    <section class="panel" id="nightly">
+      <h2>Nightly reset</h2>
+      <p class="muted">Puts the sample business back as new, with today's dates, once a day.</p>
+      <label class="row"><input type="checkbox" id="nightly-on"> Reset every night at</label>
+      <label class="row"><input type="time" id="reset-at" step="60"> <span class="muted" id="tz"></span></label>
+      <div class="actions"><button type="button" id="save-choices" class="secondary">Save</button></div>
+    </section>
+    <section class="panel wide" id="runs">
+      <h2>What happened</h2>
+      <div id="run-list" class="muted">Nothing loaded yet.</div>
+    </section>
+  </div>
+  <dialog id="confirm">
+    <form method="dialog">
+      <h2>Load the sample business?</h2>
+      <p>This puts Swan River Yoga into every app in <strong id="confirm-account"></strong>. It only works in a new account, so nothing real is replaced.</p>
+      <label>Type <strong id="confirm-name"></strong> to go ahead<input id="confirm-input" autocomplete="off"></label>
+      <div class="actions">
+        <button value="cancel" class="secondary">Cancel</button>
+        <button value="ok" id="confirm-ok" disabled>Load it</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="confirm-end">
+    <form method="dialog">
+      <h2>Stop being a demo?</h2>
+      <p>The demo notice goes and the nightly reset stops. The sample data and the demo logins stay until you remove them.</p>
+      <div class="actions">
+        <button value="cancel" class="secondary">Cancel</button>
+        <button value="ok" class="danger">Stop being a demo</button>
+      </div>
+    </form>
+  </dialog>
+</main>
+</body>
+</html>

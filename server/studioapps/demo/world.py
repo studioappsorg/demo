@@ -388,12 +388,14 @@ def _simulate(world: World, rng: random.Random) -> None:
 
 def _find(
     world: World, near: date, *, class_key: str | None = None, instructor: str | None = None,
-    at: str | None = None, after: bool = True,
+    at: str | None = None, after: bool = True, without: str | None = None,
 ) -> Session:  # fmt: skip
-    """The first session on or after (or before) `near` matching what's given."""
+    """The first session on or after (or before) `near` matching what's given; `without`: one that
+    person isn't already in."""
     candidates = [
         s for s in world.sessions
         if (class_key is None or s.class_key == class_key)
+        and (without is None or all(p.person != without for p in s.places))
         and (instructor is None or s.instructor == instructor)
         and (at is None or s.starts.strftime("%H:%M") == at)
         and not s.workplace
@@ -455,12 +457,25 @@ def _journeys(world: World, rng: random.Random) -> None:
     sarah.joined = (world.ago(74)).date()
     intro = _buy(world, rng, sarah, world.ago(74, "08:42"), "intro")
     for offset, cls, who in ((73, "gentle", "priya"), (66, "vinyasa", "tom"), (57, "yin", "mei")):
-        _attend(world, _find(world, today - timedelta(days=offset), class_key=cls, instructor=who), sarah, intro)
+        _attend(
+            world,
+            _find(world, today - timedelta(days=offset), class_key=cls, instructor=who, without="sarah"),
+            sarah,
+            intro,
+        )
     ten = _buy(world, rng, sarah, world.ago(55, "07:15"), "ten")
     for n, offset in enumerate((52, 45, 38, 31, 24, 17, 10, 4)):
         status = "late_cancel" if n == 5 else "attended"
-        _attend(world, _find(world, today - timedelta(days=offset), class_key="vinyasa"), sarah, ten, status)
-    tomorrow = _find(world, today + timedelta(days=1), class_key="vinyasa", instructor="alex", at="06:00")
+        _attend(
+            world,
+            _find(world, today - timedelta(days=offset), class_key="vinyasa", without="sarah"),
+            sarah,
+            ten,
+            status,
+        )
+    tomorrow = _find(
+        world, today + timedelta(days=1), class_key="vinyasa", instructor="alex", at="06:00", without="sarah"
+    )
     world.marks["sarah_next"] = _attend(world, tomorrow, sarah, ten, "booked").key
     world.marks["sarah_session"] = tomorrow.key
     sarah.notes.append(
@@ -477,7 +492,12 @@ def _journeys(world: World, rng: random.Random) -> None:
     old.used = 8
     fresh = _buy(world, rng, daniel, world.ago(10, "18:40"), "twenty")
     for offset in (9, 7, 2):
-        _attend(world, _find(world, today - timedelta(days=offset), class_key="power", after=False), daniel, fresh)
+        _attend(
+            world,
+            _find(world, today - timedelta(days=offset), class_key="power", after=False, without="daniel"),
+            daniel,
+            fresh,
+        )
     daniel.notes.append((world.ago(28), "Pack ran out; started the 'We miss you' follow-up."))
 
     # J3 Grace: still lapsed.

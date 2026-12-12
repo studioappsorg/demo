@@ -1,0 +1,50 @@
+# Classes (Bookings groups) and the weekly timetable: 25 classes a week.
+classes:
+  - { key: vinyasa,     name: Vinyasa,      minutes: 60, room: main,  level: All levels,
+      about: "Breath-led flowing sequences that build heat and strength." }
+  - { key: power,       name: Power,        minutes: 60, room: main,  level: Intermediate,
+      about: "A strong, fast class. Expect to sweat." }
+  - { key: hatha,       name: Hatha,        minutes: 60, room: main,  level: All levels,
+      about: "Classic poses held for a few breaths, with plenty of guidance." }
+  - { key: gentle,      name: Gentle Hatha, minutes: 60, room: main,  level: Beginners,
+      about: "Slow and kind: the best place to start." }
+  - { key: yin,         name: Yin,          minutes: 75, room: main,  level: All levels,
+      about: "Long, passive holds for the deep tissues. Very quiet." }
+  - { key: restorative, name: Restorative,  minutes: 60, room: small, level: All levels,
+      about: "Fully supported poses with bolsters and blankets. Pure rest." }
+  - { key: pregnancy,   name: Pregnancy,    minutes: 60, room: small, level: Pregnant students,
+      about: "Safe, gentle practice for every trimester." }
+
+# day: mon..sun; at: 24-hour local time
+timetable:
+  - { day: mon, at: "06:00", class: vinyasa,     by: alex }
+  - { day: wed, at: "06:00", class: vinyasa,     by: alex }
+  - { day: fri, at: "06:00", class: vinyasa,     by: alex }
+  - { day: tue, at: "06:00", class: power,       by: sam }
+  - { day: thu, at: "06:00", class: power,       by: sam }
+  - { day: sat, at: "07:30", class: vinyasa,     by: tom }
+  - { day: sun, at: "08:00", class: hatha,       by: tom }
+  - { day: mon, at: "09:30", class: gentle,      by: priya }
+  - { day: wed, at: "09:30", class: gentle,      by: priya }
+  - { day: fri, at: "09:30", class: gentle,      by: priya }
+  - { day: tue, at: "09:30", class: hatha,       by: tom }
+  - { day: thu, at: "09:30", class: hatha,       by: tom }
+  - { day: sat, at: "09:30", class: pregnancy,   by: lena }
+  - { day: mon, at: "12:15", class: vinyasa,     by: tom }
+  - { day: wed, at: "12:15", class: vinyasa,     by: tom }
+  - { day: tue, at: "12:15", class: vinyasa,     by: alex }
+  - { day: thu, at: "12:15", class: vinyasa,     by: alex }
+  - { day: sun, at: "16:30", class: yin,         by: rafael }
+  - { day: mon, at: "18:00", class: yin,         by: mei }
+  - { day: wed, at: "18:00", class: yin,         by: mei }
+  - { day: fri, at: "18:00", class: restorative, by: mei }
+  - { day: tue, at: "18:00", class: power,       by: alex }
+  - { day: thu, at: "18:00", class: power,       by: alex }
+  - { day: mon, at: "19:15", class: restorative, by: mei }
+  - { day: thu, at: "19:15", class: restorative, by: mei }
+
+# How full classes get: the share of active members who usually come to each, by time of day.
+popularity: { "06:00": 1.0, "07:30": 0.8, "08:00": 0.7, "09:30": 0.55, "12:15": 0.5, "16:30": 0.7, "18:00": 1.0, "19:15": 0.6 }
+cancel_hours: 12          # cancel later than this and the credit is used
+history_weeks: 12         # past classes with attendance
+ahead_weeks: 4            # bookings already made
