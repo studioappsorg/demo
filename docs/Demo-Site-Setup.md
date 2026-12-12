@@ -95,6 +95,11 @@ email a real person.
 **Apps → Check for new apps and versions**, then install, in any order: **Contact, Ledger,
 Members, Bookings, Forms, Campaign, Pages, Inbox**. Wait for each to say it's running.
 
+Inbox also asks the shared Caddy for `mail.`, `autoconfig.` and `autodiscover.` names under the
+hub's parent domain (for `demo.getstudioapps.com`, that's `mail.getstudioapps.com` and so on).
+The demo doesn't receive mail from outside, so don't point those names at the demo server; Caddy
+simply won't get certificates for them.
+
 Don't open them to set anything up: the demo needs them empty. (Opening one to look is fine.
 Inbox is the exception: leave its domain unchosen, and the demo sets it to
 `swanriveryoga.example`.)
