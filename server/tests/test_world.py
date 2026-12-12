@@ -84,3 +84,24 @@ def test_everyone_is_made_up() -> None:
     for person in w.people.values():
         assert person.email.endswith(".example"), person.email
         assert not person.phone or person.phone.startswith("0491 57")
+
+
+def test_the_same_whatever_python_hashes() -> None:
+    """Sets have no fixed order between runs (PYTHONHASHSEED): nothing may depend on it."""
+    import subprocess
+    import sys
+
+    script = (
+        "import json, sys; from datetime import datetime, UTC; from studioapps.demo import builder;"
+        " from studioapps.demo.config import Settings;"
+        " run = builder.build(Settings(scheduler=False), datetime(2026, 12, 12, 7, 30, tzinfo=UTC));"
+        " sys.stdout.write(json.dumps(run, sort_keys=True))"
+    )
+    outputs = {
+        subprocess.run(
+            [sys.executable, "-c", script], capture_output=True, text=True, check=True,
+            env={"PYTHONHASHSEED": seed, "PATH": ""},
+        ).stdout
+        for seed in ("1", "2")
+    }  # fmt: skip
+    assert len(outputs) == 1

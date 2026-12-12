@@ -289,8 +289,8 @@ def _buy(world: World, rng: random.Random, person: Person, at: datetime, pack: s
             pack = "intro"
         else:
             mix = world.scenario["packs"]["mix"]
-            liked = {o.pack for o in had if o.pack != "intro"}
-            pack = next(iter(liked)) if liked and rng.random() < 0.75 else rng.choices(list(mix), list(mix.values()))[0]
+            liked = sorted({o.pack for o in had if o.pack != "intro"})  # sorted: sets aren't in a fixed order
+            pack = liked[0] if liked and rng.random() < 0.75 else rng.choices(list(mix), list(mix.values()))[0]
     info = packs[pack]
     order = Order(
         key=f"order-{len(world.orders) + 1:04d}", person=person.key, pack=pack, paid_at=at,
