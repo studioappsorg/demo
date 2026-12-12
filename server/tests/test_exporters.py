@@ -176,3 +176,11 @@ def test_inbox(settings: Settings) -> None:
     people = run(settings)["apps"]["contact"]["records"]["people"]
     emails = {p["email"] for p in people}
     assert {"member@swanriveryoga.example", "megan.price@coastline-eng.example"} <= senders & emails
+
+
+def test_every_app_that_builds_as_someone_knows_who(settings: Settings) -> None:
+    """Ledger builds its books as the studio's manager, so its document must name her."""
+    apps = run(settings)["apps"]
+    for slug in ("contact", "ledger", "pages", "inbox"):
+        staff = apps[slug]["records"]["staff"]
+        assert staff and staff[0]["key"] == "priya", slug

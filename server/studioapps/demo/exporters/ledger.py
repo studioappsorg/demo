@@ -505,4 +505,7 @@ def export(w: World, settings: Settings) -> dict[str, Any]:
     records["layout"] = {"name": "Swan River look", "starter": "modern"}
     quarter_start = date(today.year, ((today.month - 1) // 3) * 3 + 1, 1)
     records["lock_through"] = (_add_months(quarter_start, -3) - timedelta(days=1)).isoformat()
+    # Who Ledger builds the books as: the studio's manager first, then the others who sign in.
+    logins = sorted((p for p in w.staff() if p.login), key=lambda p: p.key != "priya")
+    records["staff"] = [{"key": p.key, "name": p.name, "email": p.email} for p in logins]
     return {"records": records}
