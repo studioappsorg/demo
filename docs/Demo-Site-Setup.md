@@ -41,8 +41,9 @@ The demo server installs apps from the catalog, so the catalog must name these v
 1. In GitHub, check that the **demo** package is public (Packages → demo → Package settings →
    Change visibility → Public). It's new, so it starts private, and servers pull images without
    signing in. Do the same for any other package still private.
-2. Upload `catalog/catalog.json` from the studio_hub repository (it has every version above, and
-   the Demo entry) to `https://getstudioapps.com/catalog.json`, as you do for any release.
+2. The catalog itself is already published: `https://getstudioapps.com/catalog.json` redirects to
+   `catalog/catalog.json` on studio_hub's main branch, which has every version above and the Demo
+   entry. (If your site's `.htaccess` predates that redirect, upload the file instead.)
 
 ## 2. Set up the mail sink
 
