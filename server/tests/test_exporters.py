@@ -98,3 +98,15 @@ def test_bookings(settings: Settings) -> None:
     assert all(n <= sessions[k]["capacity"] for k, n in taken.items())
     assert any(s["cover"] for s in doc["sessions"])
     assert len(doc["timetable"]) == 25
+
+
+def test_forms(settings: Settings) -> None:
+    forms = {f["slug"]: f for f in run(settings)["apps"]["forms"]["records"]["forms"]}
+    assert set(forms) == {"new-student", "workplace-yoga", "newsletter", "feedback"}
+    for f in forms.values():
+        fields = {x["key"] for x in f["definition"]["fields"]}
+        for s in f["submissions"]:
+            assert set(s["answers"]) <= fields, f["key"]
+            assert s["created_at"].endswith("Z")
+    assert any(s["status"] == "spam" for s in forms["newsletter"]["submissions"])
+    assert len(forms["workplace-yoga"]["submissions"]) == 10
