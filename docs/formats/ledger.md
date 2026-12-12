@@ -13,6 +13,11 @@ Accounts are named, as in the country pack's chart (`Rent`, `Bank fees`, `Contra
 any in `accounts`. `bank` means the bank account. Contacts and items are referred to by key.
 Amounts are money strings; documents use tax-inclusive amounts unless `amounts` says `exclusive`.
 
+
+`staff` (as in every format: `{key, name, email}` for the staff who sign in) comes first. Ledger
+builds the books through its own API as the first of them with a StudioHub ID in `people`: the
+studio's manager. Without one it refuses the load.
+
 ## `organisation`
 
 `{name, country, tax_registered, region, address, business_number, phone, email, payment_details,

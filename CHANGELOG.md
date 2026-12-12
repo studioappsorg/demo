@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1
+
+- **Ledger loads on a real server.** Its document now names the staff who sign in (the studio's
+  manager first), which Ledger builds the books as. Before, Ledger refused the load with "The
+  sample data needs a member of staff who signs in".
+- Inbox 0.4.1 puts the sample's mail domain under the server's own address, since the mail server
+  refuses `swanriveryoga.example`.
+
 ## 0.2.0
 
 - **Its own mail sink.** Mailpit now runs inside Demo, so there's nothing to set up for email:
