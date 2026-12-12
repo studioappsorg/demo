@@ -1,0 +1,21 @@
+# Class packs (Members products) and the downloads they open (docs/Demo-Design.md §3).
+packs:
+  - { key: intro,     name: Intro pack,       classes: 3,  days: 21,  price: 39,  once: true,
+      about: "Three classes in three weeks, for your first time with us." }
+  - { key: five,      name: 5-class pack,     classes: 5,  days: 60,  price: 115,
+      about: "Five classes, to use within two months." }
+  - { key: ten,       name: 10-class pack,    classes: 10, days: 120, price: 210,
+      about: "Ten classes, to use within four months. Our most popular." }
+  - { key: twenty,    name: 20-class pack,    classes: 20, days: 180, price: 380,
+      about: "Twenty classes, to use within six months." }
+  - { key: unlimited, name: Unlimited month,  classes: 0,  days: 30,  price: 169,
+      about: "Come as often as you like for 30 days." }
+# Which packs members choose, after their intro pack.
+mix: { five: 0.25, ten: 0.45, twenty: 0.15, unlimited: 0.15 }
+
+downloads:
+  - { key: basics, name: Yoga Basics, file: yoga-basics.pdf,
+      about: "Breathing, alignment, props, class etiquette and how to start." }
+  - { key: poses,  name: Pose Library, file: pose-library.pdf,
+      about: "Every pose we teach: how to do it, what it's for, cautions and easier versions." }
+# Downloads open while a member has a pack that hasn't expired, and again when they renew.

@@ -1,0 +1,57 @@
+# The people. Staff sign in to StudioHub with the published password (except Alex: the hub's
+# Owner is whoever installed it). Instructors are Bookings team members.
+staff:
+  - { key: alex,   first: Alex,   last: Morgan, email: alex@swanriveryoga.example,  login: false,
+      instructor: true, styles: [Vinyasa, Power], bio: "Founded Swan River Yoga in 2019 after a decade teaching in Fremantle." }
+  - { key: priya,  first: Priya,  last: Nair,   email: user@swanriveryoga.example,  login: true,
+      role: user, instructor: true, styles: [Gentle Hatha], bio: "Runs the studio day to day, and the gentlest class on the timetable." }
+  - { key: jordan, first: Jordan, last: Ellis,  email: accounts@swanriveryoga.example, login: true,
+      role: accountant, instructor: false, bio: "Our bookkeeper, in once a month." }
+  - { key: tom,    first: Tom,    last: Becker, email: tom@swanriveryoga.example,   login: false,
+      instructor: true, styles: [Vinyasa, Hatha], bio: "Strong, steady flows; also teaches our workplace sessions." }
+  - { key: mei,    first: Mei,    last: Tanaka, email: mei@swanriveryoga.example,   login: false,
+      instructor: true, styles: [Yin, Restorative], bio: "Slow, quiet classes for winding down." }
+  - { key: sam,    first: Sam,    last: Okafor, email: sam@swanriveryoga.example,   login: false,
+      instructor: true, styles: [Power], bio: "Early-morning power classes before work." }
+  - { key: lena,   first: Lena,   last: Fischer, email: lena@swanriveryoga.example, login: false,
+      instructor: true, styles: [Pregnancy], bio: "Qualified in pregnancy yoga; mother of two." }
+  - { key: rafael, first: Rafael, last: Costa,  email: rafael@swanriveryoga.example, login: false,
+      instructor: true, styles: [Yin], bio: "Sunday afternoon Yin, and nothing else." }
+  - { key: hannah, first: Hannah, last: Lee,    email: hannah@swanriveryoga.example, login: false,
+      instructor: true, styles: [Vinyasa, Hatha, Yin], bio: "Our relief instructor, covering when someone's away." }
+
+# Named people the journeys follow (docs/Demo-Design.md §4). Sarah is the member login.
+named:
+  - { key: sarah,  first: Sarah,  last: Whitfield, email: member@swanriveryoga.example, login: member }
+  - { key: daniel, first: Daniel, last: Reyes,     email: daniel.reyes@mail.example }
+  - { key: grace,  first: Grace,  last: Chen,      email: grace.chen@inbox.example }
+  - { key: liam,   first: Liam,   last: O'Connor,  email: liam.oconnor@mail.example }
+  - { key: nadia,  first: Nadia,  last: Haddad,    email: nadia.h@post.example }
+  - { key: coastline, first: Megan, last: Price, email: megan.price@coastline-eng.example,
+      company: Coastline Engineering, role: HR Manager }
+
+# Everyone else is made up from these, with a fixed seed.
+crowd:
+  members: 260          # have bought a pack at some point
+  lapsed_share: 0.35    # of them, whose last pack has run out
+  leads: 80             # enquiries and newsletter subscribers who never bought
+  companies: 9          # other workplaces, for Contact's companies and deals
+  first_names: [Olivia, Charlotte, Amelia, Isla, Mia, Ava, Grace, Chloe, Zoe, Ella, Ruby, Sophie, Harper, Willow,
+    Matilda, Evie, Lily, Hannah, Jasmine, Maya, Aisha, Leila, Priyanka, Ananya, Mei, Yuki, Hana, Sienna, Freya, Georgia,
+    Jack, Noah, Oliver, William, Leo, Henry, Thomas, Lucas, Ethan, James, Arjun, Rohan, Kai, Hiroshi, Mateo, Diego,
+    Samuel, Joshua, Isaac, Daniel, Ben, Max, Callum, Ryan, Nathan, Aaron, Omar, Tariq, Minh, Duc]
+  last_names: [Smith, Jones, Williams, Brown, Wilson, Taylor, Nguyen, Johnson, Martin, White, Anderson, Walker,
+    Thompson, Harris, Lee, Ryan, Robinson, Kelly, King, Davis, Wright, Clarke, Patel, Singh, Kaur, Chen, Wang, Li,
+    Tran, Murphy, Campbell, Mitchell, Roberts, Young, Hughes, Edwards, Green, Hall, Wood, Jackson, Kennedy, Russo,
+    Rossi, Costa, Silva, Haddad, Khoury, Sato, Kim, Park, Fraser, Stewart, Byrne, Doyle, Quinn, Moore, Shaw]
+  email_domains: [mail.example, inbox.example, post.example, home.example, studio.example]
+  company_names: [Harbourline Dental, Kings Park Physio, Northbridge Architects, Bluegum Accounting,
+    Cottesloe Surf Co, Swan Valley Wines, Leederville Legal, Subiaco Pharmacy, Fremantle Freight]
+  # Australia's numbers set aside for fiction (ACMA): mobiles 0491 570 xxx-0491 579 xxx, WA landlines 08 5550 xxxx
+  mobiles: ["0491 570 006", "0491 570 156", "0491 570 157", "0491 570 158", "0491 570 159", "0491 570 110",
+    "0491 570 313", "0491 570 737", "0491 571 266", "0491 571 491", "0491 571 804", "0491 572 549", "0491 572 665",
+    "0491 572 983", "0491 573 770", "0491 573 087", "0491 574 118", "0491 574 632", "0491 575 254", "0491 575 789",
+    "0491 576 398", "0491 576 801", "0491 577 426", "0491 577 644", "0491 578 957", "0491 578 148", "0491 578 888",
+    "0491 579 212", "0491 579 760", "0491 579 455"]
+  injuries: ["", "", "", "", "", "Lower back — go gently", "Knee surgery last year", "Tight shoulders", "Wrist niggle",
+    "", "", "Pregnant (second trimester)", "", "Recovering from a running injury", ""]

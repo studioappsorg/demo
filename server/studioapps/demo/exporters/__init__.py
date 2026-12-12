@@ -30,3 +30,12 @@ def iso(moment: datetime | None) -> str | None:
 def money(amount: float) -> str:
     """Amounts are strings with two decimals, so no format loses cents to floating point."""
     return f"{amount:.2f}"
+
+
+def _register() -> None:
+    from . import contact
+
+    EXPORTERS["contact"] = contact.export
+
+
+_register()

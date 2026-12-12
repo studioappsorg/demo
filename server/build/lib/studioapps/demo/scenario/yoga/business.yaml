@@ -1,0 +1,17 @@
+# Swan River Yoga: the sample business (docs/Demo-Design.md §2). Fictional, like everyone in it.
+key: yoga
+name: Swan River Yoga
+legal_name: Swan River Yoga Pty Ltd
+abn: "51 824 753 550"            # made up, and fails the ABN checksum on purpose
+email: hello@swanriveryoga.example
+phone: "08 5550 1234"              # WA's range set aside for fiction
+website: https://swanriveryoga.example
+address: { line1: "12 Riverside Walk", city: Perth, region: WA, postcode: "6000", country: AU }
+time_zone: Australia/Perth
+currency: AUD
+tax: { country: AU, registered: true, name: GST, rate: 10 }
+accent: "#6f8f72"                  # sage
+seed: 20261212                     # the same every load, so every load looks the same
+rooms:
+  - { key: main, name: Main studio, capacity: 20 }
+  - { key: small, name: Small studio, capacity: 10 }
