@@ -53,7 +53,40 @@ class FakeHub:
 
 @pytest.fixture
 def settings(tmp_path: Path) -> Settings:
-    return Settings(data_dir=tmp_path / "data", credential="shc_test", scheduler=False)
+    return Settings(data_dir=tmp_path / "data", credential="shc_test", scheduler=False, sink=False)
+
+
+class FakeSink:
+    """Demo's mail sink, in memory."""
+
+    def __init__(self) -> None:
+        self.up = True
+        self.mail = [
+            {"id": "m2", "from": "Swan River Yoga <hello@swanriveryoga.example>", "to": ["sarah@mail.example"],
+             "subject": "Your booking", "at": "2026-12-12T07:00:00Z", "snippet": "See you tomorrow",
+             "html": "<p>See you tomorrow</p>", "text": "See you tomorrow"},
+        ]  # fmt: skip
+
+    def running(self) -> bool:
+        return self.up
+
+    def messages(self, start: int = 0, limit: int = 50, search: str = "") -> dict[str, Any]:
+        found = [m for m in self.mail if search.lower() in m["subject"].lower()]
+        return {
+            "total": len(found),
+            "messages": [{k: v for k, v in m.items() if k not in ("html", "text")} for m in found],
+        }
+
+    def message(self, message_id: str) -> dict[str, Any] | None:
+        return next((m for m in self.mail if m["id"] == message_id), None)
+
+    def clear(self) -> None:
+        self.mail = []
+
+
+@pytest.fixture
+def fake_sink() -> FakeSink:
+    return FakeSink()
 
 
 @pytest.fixture

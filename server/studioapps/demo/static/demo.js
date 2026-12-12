@@ -38,10 +38,9 @@
     var checks = $('checks');
     checks.textContent = '';
     checks.appendChild(el('li', {}, [
-      s.sink_ok ? badge('ok', 'OK') : badge('bad', 'Fix'),
-      s.sink_ok ? 'Email goes to the mail sink (' + s.sink_host + '), so nothing is really sent.'
-        : 'Email must go to the mail sink first. In StudioHub, Settings > Email, choose Mail server and enter '
-          + s.sink_host + (hub.sending.host ? ' (now: ' + hub.sending.host + ').' : '.'),
+      s.sink_ok ? badge('ok', 'OK') : badge('wait', 'Wait'),
+      s.sink_ok ? 'Demo\'s mail sink is running. Loading points this account\'s email at it, so nothing is really sent.'
+        : 'Demo\'s mail sink is starting. Refresh in a moment.',
     ]));
     var filling = hub.apps.filter(function (a) { return a.format && s.loaders.indexOf(a.slug) >= 0; });
     checks.appendChild(el('li', {}, [
@@ -138,9 +137,71 @@
     box.showModal();
   }
 
+  // ---------------------------------------------------------------- the email the demo sent
+
+  var mailAt = 0, mailTimer = null;
+
+  function loadMail(more) {
+    if (!more) mailAt = 0;
+    var q = $('mail-search').value.trim();
+    api('GET', 'mail?start=' + mailAt + (q ? '&q=' + encodeURIComponent(q) : '')).then(function (found) {
+      var list = $('mail-list');
+      if (!more) list.textContent = '';
+      found.messages.forEach(function (m) {
+        var item = el('li', { tabindex: '0' }, [
+          el('strong', { text: m.subject }),
+          el('span', { class: 'muted', text: 'To ' + (m.to.join(', ') || '(nobody)') + ' · ' + when(m.at) }),
+          el('span', { class: 'muted snippet', text: m.snippet }),
+        ]);
+        item.addEventListener('click', function () { readMail(m.id, item); });
+        item.addEventListener('keydown', function (e) { if (e.key === 'Enter') readMail(m.id, item); });
+        list.appendChild(item);
+      });
+      mailAt += found.messages.length;
+      if (!list.children.length) list.appendChild(el('li', { class: 'muted', text: q ? 'Nothing matches.' : 'Nothing yet.' }));
+      $('mail-more').hidden = mailAt >= found.total;
+    }).catch(function (e) { $('mail-list').textContent = e.message; });
+  }
+
+  function readMail(id, item) {
+    Array.prototype.forEach.call($('mail-list').children, function (li) { li.classList.toggle('chosen', li === item); });
+    var view = $('mail-view');
+    view.classList.remove('muted');
+    view.textContent = 'Opening…';
+    api('GET', 'mail/' + encodeURIComponent(id)).then(function (m) {
+      view.textContent = '';
+      view.appendChild(el('h3', { text: m.subject }));
+      view.appendChild(el('p', { class: 'muted', text: 'From ' + m.from + ' · to ' + m.to.join(', ') + ' · ' + when(m.at) }));
+      if (m.html) {
+        // Shown as it would arrive, but sandboxed: no scripts, no forms, links can't touch this page.
+        var frame = el('iframe', { sandbox: '', title: m.subject, class: 'mail-frame' });
+        frame.srcdoc = m.html;
+        view.appendChild(frame);
+      } else {
+        view.appendChild(el('pre', { class: 'mail-text', text: m.text }));
+      }
+    }).catch(function (e) { view.textContent = e.message; });
+  }
+
+  $('mail-refresh').addEventListener('click', function () { loadMail(false); });
+  $('mail-more').addEventListener('click', function () { loadMail(true); });
+  $('mail-search').addEventListener('input', function () {
+    clearTimeout(mailTimer);
+    mailTimer = setTimeout(function () { loadMail(false); }, 300);
+  });
+  $('mail-clear').addEventListener('click', function () {
+    if (!window.confirm('Delete every email the demo has sent?')) return;
+    api('DELETE', 'mail').then(function () {
+      $('mail-view').textContent = 'Choose an email to read it.';
+      $('mail-view').classList.add('muted');
+      loadMail(false);
+    }).catch(function (e) { say(e.message); });
+  });
+
   $('save-choices').addEventListener('click', function () {
     api('PUT', 'choices', { nightly: $('nightly-on').checked, reset_at: $('reset-at').value })
       .then(function () { say('Saved.'); return refresh(); }).catch(function (e) { say(e.message); });
   });
   refresh();
+  loadMail(false);
 })();

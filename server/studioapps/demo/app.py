@@ -14,7 +14,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, FastAPI, Header, Response
+from fastapi import APIRouter, Depends, FastAPI, Header, Query, Response
 from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
@@ -25,6 +25,7 @@ from . import __version__, builder, scenario, store
 from .config import SLUG, Settings
 from .exporters import EXPORTERS
 from .hubclient import Hub, HubError
+from .sink import Sink, SinkError
 
 log = logging.getLogger("demo")
 
@@ -71,9 +72,11 @@ def create_app(
     keys: HubKeys | None = None,
     clock: Clock = _utcnow,
     start_scheduler: bool | None = None,
+    sink: Sink | None = None,
 ) -> Any:
     settings = settings or Settings.from_env()
     hub = hub or Hub(settings)
+    sink = sink or Sink(settings)
     keys = keys or HubKeys(settings.hub_url, SLUG)
     problems = Problems("https://getstudioapps.com/problems/demo/", log)
     app = FastAPI(title="Demo", version=__version__, docs_url=None, redoc_url=None, openapi_url=None)
@@ -161,8 +164,7 @@ def create_app(
             "account": person.account,
             "csrf": person.csrf,
             "hub": status,
-            "sink_host": settings.sink_host,
-            "sink_ok": status["sending"]["method"] == "smtp" and status["sending"]["host"] == settings.sink_host,
+            "sink_ok": sink.running(),
             "business": {"name": business["name"], "time_zone": business["time_zone"]},
             "loaders": sorted(EXPORTERS),
             "choices": {"nightly": choices.nightly, "reset_at": store.reset_time(settings, choices)},
@@ -215,11 +217,59 @@ def create_app(
         store.save(settings, person.account, choices)
         return Response(status_code=204)
 
+    # The email the demo sent, from the sink: for the Owner, never sent anywhere.
+
+    def sink_problem(exc: SinkError) -> ProblemError:
+        return ProblemError(503, "sink", str(exc), "Demo's mail sink starts with Demo; try again in a moment.")
+
+    @screen.get("/api/mail")
+    def mail(
+        person: Person,
+        start: Annotated[int, Query(ge=0, le=100_000)] = 0,
+        q: Annotated[str, Query(max_length=200)] = "",
+    ) -> dict[str, Any]:
+        try:
+            return sink.messages(start, 50, q.strip())
+        except SinkError as exc:
+            raise sink_problem(exc) from exc
+
+    @screen.get("/api/mail/{message_id}")
+    def one(message_id: str, person: Person) -> dict[str, Any]:
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", message_id):
+            raise ProblemError(404, "not-found", "No such email")
+        try:
+            found = sink.message(message_id)
+        except SinkError as exc:
+            raise sink_problem(exc) from exc
+        if found is None:
+            raise ProblemError(404, "not-found", "No such email")
+        return found
+
+    @screen.delete("/api/mail", status_code=204)
+    def clear(person: Person) -> Response:
+        try:
+            sink.clear()
+        except SinkError as exc:
+            raise sink_problem(exc) from exc
+        return Response(status_code=204)
+
     app.include_router(screen)
 
     @app.get(base, include_in_schema=False)
     def to_page() -> Response:
         return Response(status_code=308, headers={"Location": f"{base}/"})
+
+    # ------------------------------------------------------------------ the mail sink
+
+    if settings.sink:
+
+        @app.on_event("startup")
+        def _sink_on() -> None:
+            sink.start()
+
+        @app.on_event("shutdown")
+        def _sink_off() -> None:
+            sink.stop()
 
     # ------------------------------------------------------------------ the nightly reset
 

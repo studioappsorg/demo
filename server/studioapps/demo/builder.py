@@ -17,7 +17,7 @@ FORMAT = 1
 
 
 def settings_sections(w: world.World) -> dict[str, dict[str, Any]]:
-    """Business settings for the hub. Never `sending`: email stays pointed at the sink."""
+    """Business settings for the hub. Never `sending`: the hub points it at Demo's own sink."""
     b = w.business
     address = b["address"]
     tax = b.get("tax", {})
@@ -81,7 +81,8 @@ def build(settings: Settings, now: datetime, kind: str = "load", reset_at: str |
         apps[slug] = {"format": FORMAT, **doc}
     return {
         "kind": kind,
-        "sink_host": settings.sink_host,
+        # The hub points the account's email at Demo's own sink (sink.py), on every run.
+        "own_sink": {"port": settings.sink_port, "from_name": w.business["name"], "from_email": w.business["email"]},
         "notice": notice(reset_at or settings.reset_at),
         "people": people(w, settings.password),
         "settings": settings_sections(w),

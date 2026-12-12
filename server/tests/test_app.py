@@ -13,7 +13,7 @@ from studioapps.demo.app import MANIFEST, create_app
 from studioapps.demo.config import Settings
 from studioapps.demo.hubclient import Hub
 
-from .conftest import NOW, FakeHub
+from .conftest import NOW, FakeHub, FakeSink
 
 OWNER = {"X-Studio-Account": "yoga-demo", "X-Studio-Role": "owner", "X-Studio-Csrf": "tok"}
 
@@ -26,8 +26,8 @@ class Keys:
 
 
 @pytest.fixture
-def client(settings: Settings, hub: Hub) -> TestClient:
-    app = create_app(settings, hub=hub, keys=Keys(), clock=lambda: NOW, start_scheduler=False)  # type: ignore[arg-type]
+def client(settings: Settings, hub: Hub, fake_sink: FakeSink) -> TestClient:
+    app = create_app(settings, hub=hub, keys=Keys(), clock=lambda: NOW, start_scheduler=False, sink=fake_sink)  # type: ignore[arg-type]
     return TestClient(app, client=("127.0.0.1", 50000))
 
 
@@ -58,9 +58,23 @@ def test_only_the_owner_sees_the_screen(client: TestClient) -> None:
     assert client.get("/demo/").status_code == 200
 
 
-def test_another_mail_server_is_shown_as_a_problem(client: TestClient, fake_hub: FakeHub) -> None:
-    fake_hub.sending = {"method": "smtp", "host": "smtp.postmarkapp.com"}
+def test_a_sink_not_running_is_shown_as_a_problem(client: TestClient, fake_sink: FakeSink) -> None:
+    fake_sink.up = False
     assert client.get("/demo/api/state", headers=OWNER).json()["sink_ok"] is False
+
+
+def test_the_owner_reads_what_the_demo_sent(client: TestClient, fake_sink: FakeSink) -> None:
+    assert client.get("/demo/api/mail").status_code == 401
+    listed = client.get("/demo/api/mail", headers=OWNER).json()
+    assert listed["total"] == 1 and listed["messages"][0]["subject"] == "Your booking"
+    assert "html" not in listed["messages"][0]
+    assert client.get("/demo/api/mail?q=nothing", headers=OWNER).json()["total"] == 0
+    one = client.get("/demo/api/mail/m2", headers=OWNER).json()
+    assert one["text"] == "See you tomorrow"
+    assert client.get("/demo/api/mail/nope", headers=OWNER).status_code == 404
+    assert client.get("/demo/api/mail/..%2Fx", headers=OWNER).status_code == 404
+    assert client.delete("/demo/api/mail", headers=OWNER).status_code == 204
+    assert client.get("/demo/api/mail", headers=OWNER).json()["total"] == 0
 
 
 def test_loading_needs_the_account_name_typed(client: TestClient, fake_hub: FakeHub) -> None:
@@ -69,7 +83,12 @@ def test_loading_needs_the_account_name_typed(client: TestClient, fake_hub: Fake
     r = client.post("/demo/api/load", json={"confirm": "Yoga-Demo "}, headers=OWNER)
     assert r.status_code == 202, r.text
     sent = fake_hub.started[0]
-    assert sent["kind"] == "load" and sent["sink_host"] == "sink.getstudioapps.com"
+    assert sent["kind"] == "load" and "sink_host" not in sent
+    assert sent["own_sink"] == {
+        "port": 1025,
+        "from_name": "Swan River Yoga",
+        "from_email": "hello@swanriveryoga.example",
+    }
     assert "sending" not in sent["settings"]
     assert sent["settings"]["regional"]["time_zone"] == "Australia/Perth"
     assert {p["email"] for p in sent["people"]} == {"user@swanriveryoga.example", "accounts@swanriveryoga.example"}

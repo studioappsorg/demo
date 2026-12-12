@@ -11,7 +11,7 @@ The demo must:
 - show each app at its best, with enough data to look lived-in but not cluttered
 - show the apps **working together**: the same people and transactions appear across apps
 - always look current: today's classes are today, upcoming bookings stay upcoming, expiring packs stay about to expire
-- be safe: no real email delivered (everything goes to a hosted mail sink), no real payments, and visitors can't change settings that matter
+- be safe: no real email delivered (everything goes to Demo's own mail sink), no real payments, and visitors can't change settings that matter
 - reset itself every night, and rebuild identically every time
 
 ### Out of scope
@@ -287,7 +287,7 @@ StudioHub                                     demo people (no invites), its own 
    ▼
 Each app: POST /_studio/accounts/{a}/demo/load writes its part of the business, with its own dates
 
-Hosted mail sink (sink.getstudioapps.com)     Mailpit: accepts mail, never delivers, web page to read it
+Demo's own mail sink (inside its container)  Mailpit: accepts mail, never delivers; read on the Demo screen
 ```
 
 No new lock system: visitors sign in with everyday roles, and the apps' existing rule (critical settings are Owner-only and shown disabled to everyone else) keeps them away from email, domains, people and installs.
@@ -299,7 +299,7 @@ Demo runs only on an account where every installed app is still empty: a new ins
 ### 7.3 Setting up a demo
 
 1. Install StudioHub and the apps as usual; the Owner login is yours and stays private.
-2. In **Settings > Email**, choose Mail server and enter the sink's address and login (§9). This is the existing screen; nothing new.
+2. Nothing to set up for email: loading points the account's email at Demo's own sink (§9).
 3. Install **Demo** from Apps and open it.
 4. The Demo screen shows the sample business, the reset time, which apps it will fill (and which it will skip because they aren't installed or have no loader), and **Load sample business**.
 5. The Demo module calls the hub: `POST /_hub/api/apps/demo/accounts/{a}/demo/load` with the scenario's people, the hub's own parts, and one document per app.
@@ -348,7 +348,6 @@ studioappsorg/demo/
     content/            # blog posts, emails, group posts, mail threads, pose pages (Markdown)
     media/              # images, pose illustrations, built PDFs
   demo/                 # the module: service, screen, scheduler, scenario builder
-  sink/                 # mail sink setup (§9)
 ```
 
 ### 8.2 What each app receives
@@ -396,24 +395,24 @@ Attendance (3 months of classes, credits used, late cancels, renewals) is **simu
 
 ---
 
-## 9. Hosted mail sink
+## 9. The mail sink
 
-One **Mailpit** (MIT licence) at `sink.getstudioapps.com`, run by you, that every demo install sends to. It accepts mail and never delivers it.
+Demo brings its own (Demo 0.2.0 on): **Mailpit** (MIT licence) runs inside the Demo module's
+container, taking mail on port 1025 from the other apps on StudioHub's network. It has no onward
+delivery, so it can't send anything anywhere, and its port is never published.
 
-| Item | Setting |
-|---|---|
-| SMTP | Port 587, STARTTLS, username and password required (`--smtp-auth-file`) |
-| Credentials | One shared demo login to start; per-install logins later if needed |
-| Web page | `https://sink.getstudioapps.com`, behind its own password (`--ui-auth-file`), through Caddy |
-| Size | Keeps the newest 20,000 messages (`--max`), so it can't fill the disk |
-| Telling installs apart | Each demo's From address (set in Settings > Email) says which install it is; Mailpit searches by it |
-| Relay | Off: Mailpit has no way to deliver mail onwards |
+When the sample business loads, the run asks StudioHub to point the account's email (Settings >
+Email) at the Demo module's container (`own_sink` in the run). Every run does, so a reset after
+Demo is updated follows it to its new container. StudioHub never points email anywhere else for a
+demo, and a run can't set Sending through its business settings.
 
-**Safety check:** the Demo module's catalog entry names the sink's host (`DEMO_SINK_HOST`, default `sink.getstudioapps.com`). Before loading, and before every reset, the hub tells Demo which mail server the account sends through; if it isn't the sink, the Demo screen says so and won't load. If the sink can't be reached, mail fails and shows in the hub's Needs attention, as any failed mail does; nothing falls back to real sending.
+The Owner reads what the demo sent on the Demo screen (**Email the demo sent**): newest first,
+searchable, each email shown as it arrived in a sandboxed frame, with **Delete all**. Mailpit's own
+web page isn't opened to anyone. It keeps the newest 20,000 emails, in Demo's folder in the shared
+data folder (`_apps/demo/sink/`).
 
-`sink/` in the repo holds a `docker-compose.yml`, the Caddy site block and a one-page setup guide, so it can also run beside StudioHub on a single demo server.
-
----
+(Demo 0.1.0 used a hosted sink at `sink.getstudioapps.com` instead, which had to be set up
+separately; StudioHub still accepts that kind of run.)
 
 ## 10. Hosting the public demo
 
@@ -445,7 +444,7 @@ Not in the first build. Each app's numbered "How To" side panel could carry demo
 | # | Repo | Work | Done when |
 |---|---|---|---|
 | D1 | studio_hub | Demo API for the Demo app (status, runs, end); sink check; empty check and backup on first load; demo people (no invites, can't change their password); business settings; calls each app's `demo/load` in order, passing IDs on, with `replace` on a reset; result log; notice in the StudioHub bar; `demo` and `demo_module` in the manifest. **Built: StudioHub 0.10.0** | A test app's loader is called with its document; reset replaces; notice shows |
-| D2 | demo (new) | Mail sink: Mailpit `docker-compose.yml`, Caddy site block, setup guide | You can deploy `sink.getstudioapps.com` from the guide |
+| D2 | demo (new) | Mail sink. **Since Demo 0.2.0: Mailpit inside the Demo module, nothing to set up** | Loading points the account's email at it; the Demo screen shows what was sent |
 | D3 | demo | The Demo module: service meeting the app contract, Demo screen (status, apps to fill, sink check, Load, Reset now, last result), nightly timer, scenario builder (relative dates → absolute, per-app documents), attendance simulation, Dockerfile and Release workflow, catalog entry | Loads the hub's parts and a stub app on a dev install |
 
 ### Content

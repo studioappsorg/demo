@@ -24,8 +24,15 @@ class Settings:
     credential: str = ""
     """This install's StudioHub credential (shc_…)."""
     gateway_ips: tuple[str, ...] = ("127.0.0.1",)
-    sink_host: str = "sink.getstudioapps.com"
-    """The mail sink. The hub won't load anything unless the account sends through this server."""
+    sink_port: int = 1025
+    """Where Demo's own mail sink (Mailpit) takes email from the apps, inside this container."""
+    sink_api: str = "http://127.0.0.1:8025"
+    """Mailpit's API, inside this container only. Its web page is never opened to anyone."""
+    sink_max: int = 20000
+    """How many emails the sink keeps; the oldest go first, so the disk can't fill."""
+    mailpit_bin: str = "mailpit"
+    sink: bool = True
+    """Run the mail sink (off in tests and when working on Demo without Mailpit)."""
     password: str = "demo-studio-2026"
     """The password every demo login gets. It's published, so it's nothing secret."""
     member_code: str = "246810"
@@ -36,6 +43,11 @@ class Settings:
     scheduler: bool = True
     static_dir: Path = field(default_factory=lambda: Path(__file__).parent / "static")
 
+    @property
+    def sink_dir(self) -> Path:
+        """Where the sink keeps its mail: Demo's own folder in the shared data folder."""
+        return self.data_dir / "_apps" / SLUG / "sink"
+
     @classmethod
     def from_env(cls) -> Settings:
         env = os.environ
@@ -45,7 +57,10 @@ class Settings:
             hub_url=env.get("STUDIO_HUB_URL", "http://127.0.0.1:8090").rstrip("/"),
             credential=env.get("STUDIO_APP_CREDENTIAL", ""),
             gateway_ips=_list(env.get("STUDIO_GATEWAY_IPS", "127.0.0.1")),
-            sink_host=env.get("DEMO_SINK_HOST", "sink.getstudioapps.com").strip().lower(),
+            sink_port=int(env.get("DEMO_SINK_PORT", "1025")),
+            sink_max=int(env.get("DEMO_SINK_MAX", "20000")),
+            mailpit_bin=env.get("DEMO_MAILPIT", "mailpit"),
+            sink=env.get("DEMO_SINK", "1") != "0",
             password=env.get("DEMO_PASSWORD", "demo-studio-2026"),
             member_code=env.get("DEMO_MEMBER_CODE", "246810"),
             scenario=env.get("DEMO_SCENARIO", "yoga"),

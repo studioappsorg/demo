@@ -1,7 +1,0 @@
-# Add to the server's Caddy (with studio-edge: a file in its sites folder), then reload Caddy.
-# Caddy gets the certificate for sink.getstudioapps.com, which Mailpit also uses for STARTTLS,
-# and serves Mailpit's web page. Mailpit asks for its own password (config/ui-users).
-sink.getstudioapps.com {
-	encode gzip
-	reverse_proxy mailpit:8025
-}
