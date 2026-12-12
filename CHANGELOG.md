@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.4
+
+- Swan River Yoga **says what it sells** in Members (0.6.0 and later): classes first, then digital
+  products, so Members offers class packs first and says "classes" to members. Its packs say which
+  template they fit: the intro pack is an Intro offer, the unlimited month an Unlimited membership,
+  the rest Class packs.
+
 ## 0.2.3
 
 - Priya, the studio manager, is a **Manager** in Bookings (0.22.0 and later): she sees and runs

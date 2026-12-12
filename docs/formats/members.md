@@ -7,7 +7,8 @@ in the business's currency.
 | Record | Fields |
 | --- | --- |
 | `members` | `{key, name, email, timezone, notes, created_at, last_seen_at}`. `key` is Contact's key for the same person |
-| `products` | `{key, name, slug, type, summary, description, price}`: `type` is `membership`, `digital` or `bundle`; `price` is `{kind, label, amount, access_days}` (`kind` `one_off` or `free`; `access_days` how long a purchase lasts, null for good) |
+| `business_types` | What the business sells, in order: `classes`, `digital`, `courses`, `community` (Members 0.6.0; older Members ignores it) |
+| `products` | `{key, name, slug, type, template, summary, description, price}`: `type` is `membership`, `digital` or `bundle`; `template` the product template it fits (`class_pack`, `unlimited`, `intro_offer`… in Members 0.6.0, optional); `price` is `{kind, label, amount, access_days}` (`kind` `one_off` or `free`; `access_days` how long a purchase lasts, null for good) |
 | `collections` | `{key, title, summary, unlocked_by, items}`: `unlocked_by` lists product keys whose active purchases open it; each item `{key, title, body, preview, files}`, `body` Markdown, each file `{key, title, filename, markdown}` |
 | `orders` | `{key, member, product, amount, paid_at, ends_at, renewal}`: a paid purchase and the access it gave, from `paid_at` to `ends_at` |
 | `downloads` | `{member, file, at}`: who downloaded what, when |
