@@ -81,7 +81,7 @@ The Demo screen lists them under **Demo logins**:
 |---|---|---|---|
 | Priya Nair, studio manager | StudioHub | `user@swanriveryoga.example` | `demo-studio-2026` |
 | Jordan Ellis, bookkeeper (Ledger, read only) | StudioHub | `accounts@swanriveryoga.example` | `demo-studio-2026` |
-| Sarah Whitfield, a member | Members' sign-in page | `member@swanriveryoga.example` | code `246810` |
+| Sarah Whitfield, a member | `https://<your demo address>/members/my/signin` | `member@swanriveryoga.example` | code `246810` |
 
 They're everyday roles, demo logins can't change their password, and the nightly reset puts
 everything back. Never publish your Owner login.

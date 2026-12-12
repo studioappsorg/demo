@@ -100,5 +100,12 @@ def logins(settings: Settings) -> list[dict[str, str]]:
             out.append({"email": s["email"], "who": f"{s['first']} {s['last']}", "role": role, "where": "StudioHub"})
     for n in data["people"]["named"]:
         if n.get("login") == "member":
-            out.append({"email": n["email"], "who": f"{n['first']} {n['last']}", "role": "Member", "where": "Members"})
+            out.append(
+                {
+                    "email": n["email"],
+                    "who": f"{n['first']} {n['last']}",
+                    "role": "Member",
+                    "where": "Members: /members/my/signin",
+                }
+            )
     return out

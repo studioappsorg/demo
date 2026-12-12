@@ -19,7 +19,7 @@ their keys to StudioHub's user ids.
 
 Sections that embed a form from Forms use `studio/form` with `{"form": {"slug", "title"}}`: the
 site finds Forms by its address, so no ids are needed. Links to Members' packs are its public pack
-pages, `/members/p/<slug>`.
+pages, `/members/my/p/<slug>`.
 
 ## `visits`
 

@@ -33,6 +33,11 @@ def money(amount: float) -> str:
     return f"{amount:.2f}"
 
 
+def pack_slug(key: str) -> str:
+    """A class pack's address in Members (its public page is /members/my/p/<slug>)."""
+    return "unlimited-month" if key == "unlimited" else key.replace("_", "-") + "-pack"
+
+
 def unsubscribed(w: World) -> list[str]:
     """Three lapsed members who asked for no more email. Contact marks them withdrawn; Campaign
     has them unsubscribe from the newsletter."""
