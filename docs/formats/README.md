@@ -28,4 +28,4 @@ Conventions in every format:
   app can know them before StudioHub's own update about them arrives.
 - A loader answers `{"ids": {key: id}, "counts": {"<what>": n}, "warnings": []}`.
 
-Apps with a format so far: Contact, Ledger, Members, Bookings, Forms. The rest arrive with each app's loader (Demo-Design §12, D5–D12).
+Apps with a format so far: Contact, Ledger, Members, Bookings, Forms, Campaign (`mail`). The rest arrive with each app's loader (Demo-Design §12, D5–D12).

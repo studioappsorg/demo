@@ -110,3 +110,30 @@ def test_forms(settings: Settings) -> None:
             assert s["created_at"].endswith("Z")
     assert any(s["status"] == "spam" for s in forms["newsletter"]["submissions"])
     assert len(forms["workplace-yoga"]["submissions"]) == 10
+
+
+def test_campaign(settings: Settings) -> None:
+    doc = run(settings)["apps"]["mail"]["records"]
+    lists = {li["key"] for li in doc["lists"]}
+    contacts = {c["key"]: c for c in doc["contacts"]}
+    assert len({c["email"] for c in contacts.values()}) == len(contacts)
+    for c in contacts.values():
+        assert {m["list"] for m in c["lists"]} <= lists
+    campaigns = {c["key"]: c for c in doc["campaigns"]}
+    sent = [c for c in campaigns.values() if c["status"] == "sent"]
+    assert len(sent) == 7 and {c["status"] for c in campaigns.values()} == {"sent", "scheduled", "draft"}
+    for c in sent:
+        assert set(c["recipients"]) <= set(contacts)
+        assert set(c["bounced"]) | set(c["complained"]) <= set(c["recipients"])
+    # Nobody suppressed is sent to afterwards, and the unsubscribes name a real campaign.
+    gone = {s["email"]: s["created_at"] for s in doc["suppressions"]}
+    for c in sent:
+        for key in c["recipients"]:
+            assert contacts[key]["email"] not in gone or gone[contacts[key]["email"]] > c["sent_at"]
+    left = [m for c in contacts.values() for m in c["lists"] if m["status"] == "unsubscribed"]
+    assert len(left) == 4 and all(m["unsubscribe_campaign"] in campaigns for m in left)
+    # The withdrawn in Contact are the unsubscribed here.
+    withdrawn = {
+        p["key"] for p in run(settings)["apps"]["contact"]["records"]["people"] if p["marketing"] == "withdrawn"
+    }
+    assert withdrawn <= {k for k, c in contacts.items() if any(m["status"] == "unsubscribed" for m in c["lists"])}
