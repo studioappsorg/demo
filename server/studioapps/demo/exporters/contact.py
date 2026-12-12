@@ -139,12 +139,12 @@ def export(w: World, settings: Settings) -> dict[str, Any]:
     records["deals"].append({
         "key": "deal-coastline", "title": "Workplace yoga, 8 weeks", "person": "coastline", "organisation": org,
         "value": money(2400), "stage": "won", "owner": MANAGER, "created_at": iso(w.ago(39, "11:30")),
-        "closed_at": iso(w.ago(30, "15:10")), "notes": "Wednesdays 12:30 on site, Tom teaching. Half paid up front.",
+        "closed_at": iso(w.ago(30, "15:10")), "notes": "Thursdays 12:30 on site, Tom teaching. Half paid up front.",
     })  # fmt: skip
     for kind, days, subject, body, direction in (
         ("email", 38, "Your workplace yoga quote", "Hi Megan, here's the quote for 8 lunchtime sessions...", "out"),
-        ("email", 36, "Re: Your workplace yoga quote", "Thanks! Could we start on a Wednesday?", "in"),
-        ("call", 34, "Call with Megan", "Agreed Wednesdays 12:30, starting in three weeks. 12 people.", "out"),
+        ("email", 36, "Re: Your workplace yoga quote", "Thanks! Could we do Thursdays?", "in"),
+        ("call", 34, "Call with Megan", "Agreed Thursdays 12:30, starting in three weeks. 12 people.", "out"),
         ("email", 31, "Re: Your workplace yoga quote", "Great, we'll go ahead. Please send the invoice.", "in"),
         ("meeting", 22, "First session on site", "Went well: 11 came. Room is small; bring 12 mats.", None),
     ):

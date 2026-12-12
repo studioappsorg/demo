@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 from typing import Any
 
 from studioapps.demo import builder
@@ -72,3 +73,28 @@ def test_members(settings: Settings) -> None:
     assert files[1]["markdown"].count("### ") == 36  # every pose
     assert doc["signin_code"] == settings.member_code
     assert "sarah" in members
+
+
+def test_bookings(settings: Settings) -> None:
+    doc = run(settings)["apps"]["bookings"]["records"]
+    team = {t["key"] for t in doc["team"]}
+    sessions = {s["key"]: s for s in doc["sessions"]}
+    for s in doc["sessions"]:
+        assert s["by"] in team
+    # Nobody teaches two things at once, and no room holds two classes.
+    for field in ("by", "room"):
+        seen: dict[str, list[tuple[str, str]]] = {}
+        for s in doc["sessions"]:
+            if s[field]:
+                seen.setdefault(s[field], []).append((s["start"], s["end"]))
+        for spans in seen.values():
+            spans.sort()
+            assert all(b[0] >= a[1] for a, b in itertools.pairwise(spans))
+    taken: dict[str, int] = {}
+    for p in doc["places"]:
+        assert p["session"] in sessions
+        if p["status"] != "cancelled":
+            taken[p["session"]] = taken.get(p["session"], 0) + 1
+    assert all(n <= sessions[k]["capacity"] for k, n in taken.items())
+    assert any(s["cover"] for s in doc["sessions"])
+    assert len(doc["timetable"]) == 25

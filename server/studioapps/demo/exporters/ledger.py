@@ -222,7 +222,7 @@ def export(w: World, settings: Settings) -> dict[str, Any]:
             "reference": "Workplace yoga, 8 weeks",
             "lines": [
                 {
-                    "description": "Lunchtime yoga on site, Wednesdays 12:30 (8 sessions, up to 15 people)",
+                    "description": "Lunchtime yoga on site, Thursdays 12:30 (8 sessions, up to 15 people)",
                     "quantity": "8",
                     "unit_price": "300.00",
                     "account": "Workplace yoga income",
