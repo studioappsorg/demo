@@ -31,6 +31,7 @@ StudioHub's runner sets `STUDIO_HUB_URL`, `STUDIO_APP_CREDENTIAL`, `STUDIO_BASE_
 | --- | --- | --- |
 | `DEMO_SINK_HOST` | `sink.getstudioapps.com` | The mail sink. Nothing loads unless the account sends through it |
 | `DEMO_PASSWORD` | `demo-studio-2026` | The password every demo login gets (it's published) |
+| `DEMO_MEMBER_CODE` | `246810` | The 6-digit code sample members sign in to Members with (it's published) |
 | `DEMO_RESET_AT` | `02:00` | The nightly reset, in the business's time zone; each account can choose another |
 | `DEMO_SCENARIO` | `yoga` | Which sample business |
 | `DEMO_DATA_DIR` | `/data` | The shared data folder; each account's choices go in `<account>/demo/` |

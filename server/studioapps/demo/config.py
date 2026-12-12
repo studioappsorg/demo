@@ -28,6 +28,8 @@ class Settings:
     """The mail sink. The hub won't load anything unless the account sends through this server."""
     password: str = "demo-studio-2026"
     """The password every demo login gets. It's published, so it's nothing secret."""
+    member_code: str = "246810"
+    """The 6-digit code the sample members sign in to Members with (it's published)."""
     scenario: str = "yoga"
     reset_at: str = "02:00"
     """When the nightly reset runs, in the business's time zone, unless an account chooses another."""
@@ -45,6 +47,7 @@ class Settings:
             gateway_ips=_list(env.get("STUDIO_GATEWAY_IPS", "127.0.0.1")),
             sink_host=env.get("DEMO_SINK_HOST", "sink.getstudioapps.com").strip().lower(),
             password=env.get("DEMO_PASSWORD", "demo-studio-2026"),
+            member_code=env.get("DEMO_MEMBER_CODE", "246810"),
             scenario=env.get("DEMO_SCENARIO", "yoga"),
             reset_at=env.get("DEMO_RESET_AT", "02:00"),
             scheduler=env.get("DEMO_SCHEDULER", "1") != "0",

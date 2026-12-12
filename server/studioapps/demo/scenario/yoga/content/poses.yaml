@@ -1,0 +1,261 @@
+# The Pose Library: one entry per pose we teach. Members gets it as a download (see packs.yaml).
+groups: [Standing, Seated, Balancing, Backbends, Inversions, Restorative]
+poses:
+  # Standing
+  - name: Mountain
+    sanskrit: Tadasana
+    group: Standing
+    how: Stand with feet hip-width apart, weight even across both feet. Lengthen up through the crown, shoulders soft, arms by your sides with palms facing forward.
+    benefits: The foundation for every standing pose. Builds awareness of posture and balance.
+    cautions: None for most people. Stand with feet wider if balance is hard.
+    easier: Stand with your back against a wall.
+  - name: Downward-facing dog
+    sanskrit: Adho Mukha Svanasana
+    group: Standing
+    how: From hands and knees, tuck your toes and lift your hips up and back into an upside-down V. Press the floor away with your hands and let your head hang.
+    benefits: Stretches hamstrings, calves and shoulders; strengthens arms.
+    cautions: Wrist pain, high blood pressure, late pregnancy.
+    easier: Bend your knees generously, or rest your hands on blocks.
+  - name: Warrior I
+    sanskrit: Virabhadrasana I
+    group: Standing
+    how: Step one foot back and turn it out slightly. Bend the front knee over the ankle, square your hips forward and lift your arms overhead.
+    benefits: Strengthens legs, opens hips and chest.
+    cautions: Knee or hip injury; keep the front knee behind the toes.
+    easier: Shorten your stance, or keep your hands on your hips.
+  - name: Warrior II
+    sanskrit: Virabhadrasana II
+    group: Standing
+    how: From a wide stance, turn the front foot out and bend that knee over the ankle. Stretch your arms out at shoulder height and look past the front hand.
+    benefits: Builds strength and stamina in the legs; opens the hips.
+    cautions: Knee injury; neck problems (look straight ahead instead).
+    easier: Bend the front knee less.
+  - name: Triangle
+    sanskrit: Utthita Trikonasana
+    group: Standing
+    how: From a wide stance with the front foot turned out, reach forward over the front leg, then lower the front hand to your shin or a block and lift the other arm up.
+    benefits: Stretches hamstrings and side body; strengthens legs.
+    cautions: Low blood pressure; neck problems (look down).
+    easier: Use a block under the lower hand.
+  - name: Extended side angle
+    sanskrit: Utthita Parsvakonasana
+    group: Standing
+    how: From Warrior II, rest your front forearm on your thigh and reach the top arm over your ear, making one long line from back foot to fingertips.
+    benefits: Strengthens legs; stretches the side body.
+    cautions: Knee or shoulder injury.
+    easier: Keep the forearm on the thigh and the top hand on your hip.
+  - name: Chair
+    sanskrit: Utkatasana
+    group: Standing
+    how: Feet together or hip-width, bend your knees as if sitting back into a chair and lift your arms. Keep your weight in your heels.
+    benefits: Strengthens thighs, glutes and back; builds heat.
+    cautions: Knee pain; low blood pressure.
+    easier: Bend your knees less, hands at heart.
+  - name: Standing forward fold
+    sanskrit: Uttanasana
+    group: Standing
+    how: From standing, hinge at the hips and fold forward. Let your head and arms hang, knees as bent as you need.
+    benefits: Stretches hamstrings and back; calms the mind.
+    cautions: Low back injury; glaucoma; high blood pressure.
+    easier: Bend your knees and rest your hands on blocks.
+  # Seated
+  - name: Easy seat
+    sanskrit: Sukhasana
+    group: Seated
+    how: Sit cross-legged with your hips higher than your knees. Lengthen your spine and rest your hands on your thighs.
+    benefits: A comfortable seat for breathing and meditation; gently opens the hips.
+    cautions: Knee injury.
+    easier: Sit on a folded blanket or a block.
+  - name: Seated forward fold
+    sanskrit: Paschimottanasana
+    group: Seated
+    how: Sit with legs straight. Breathe in to lengthen, breathe out to fold forward from the hips, holding your shins, ankles or feet.
+    benefits: Stretches the whole back body; calming.
+    cautions: Low back injury; pregnancy.
+    easier: Sit on a blanket, bend your knees, loop a strap around your feet.
+  - name: Bound angle
+    sanskrit: Baddha Konasana
+    group: Seated
+    how: Sit with the soles of your feet together and knees dropping out. Hold your feet and sit tall.
+    benefits: Opens hips and inner thighs.
+    cautions: Knee or groin injury.
+    easier: Blocks under your knees; sit on a blanket.
+  - name: Head-to-knee
+    sanskrit: Janu Sirsasana
+    group: Seated
+    how: Sit with one leg straight and the other foot against the inner thigh. Turn toward the straight leg and fold over it.
+    benefits: Stretches hamstrings and spine; gently twists.
+    cautions: Knee injury on the bent side.
+    easier: Strap around the foot; blanket under the bent knee.
+  - name: Seated twist
+    sanskrit: Ardha Matsyendrasana
+    group: Seated
+    how: Sit with one knee bent and the foot outside the other thigh. Breathe in to lengthen, breathe out to twist toward the bent knee.
+    benefits: Mobilises the spine; eases the lower back.
+    cautions: Spinal injury; pregnancy (twist away from the belly, gently).
+    easier: Keep the bottom leg straight.
+  - name: Hero
+    sanskrit: Virasana
+    group: Seated
+    how: Kneel with knees together and feet just wider than your hips, then sit between your heels.
+    benefits: Stretches thighs, knees and ankles.
+    cautions: Knee or ankle injury.
+    easier: Sit on a block or bolster.
+  # Balancing
+  - name: Tree
+    sanskrit: Vrksasana
+    group: Balancing
+    how: Stand on one leg and place the other foot on your calf or inner thigh, never on the knee. Bring your hands to your heart or overhead.
+    benefits: Improves balance and focus; strengthens the standing leg.
+    cautions: Low blood pressure; dizziness.
+    easier: Rest your toes on the floor like a kickstand; use a wall.
+  - name: Warrior III
+    sanskrit: Virabhadrasana III
+    group: Balancing
+    how: From standing, tip forward as the back leg lifts, making a T shape. Arms reach forward or rest on your hips.
+    benefits: Strengthens legs, back and core; improves balance.
+    cautions: High blood pressure.
+    easier: Hands on blocks or a wall.
+  - name: Half moon
+    sanskrit: Ardha Chandrasana
+    group: Balancing
+    how: From Triangle, bend the front knee, reach the lower hand forward to a block and lift the back leg as you straighten the standing leg. Open the top arm up.
+    benefits: Strengthens legs and ankles; opens hips and chest.
+    cautions: Low blood pressure; neck problems.
+    easier: Back against a wall.
+  - name: Eagle
+    sanskrit: Garudasana
+    group: Balancing
+    how: Bend your knees, cross one thigh over the other and wrap the foot behind the calf if you can. Cross the arms the opposite way and lift the elbows.
+    benefits: Strengthens legs; stretches shoulders and upper back.
+    cautions: Knee injury.
+    easier: Rest the top toes on the floor; hold opposite shoulders.
+  - name: Dancer
+    sanskrit: Natarajasana
+    group: Balancing
+    how: Standing on one leg, hold the other foot behind you and press it into your hand as you tip forward, reaching the free arm ahead.
+    benefits: Opens chest and front of the hips; improves balance.
+    cautions: Low back injury.
+    easier: Use a strap around the foot; stay upright.
+  # Backbends
+  - name: Cobra
+    sanskrit: Bhujangasana
+    group: Backbends
+    how: Lie on your belly with hands under your shoulders. Press the tops of your feet down and lift your chest, elbows bent and close to your sides.
+    benefits: Strengthens the back; opens the chest.
+    cautions: Back injury; pregnancy.
+    easier: Lift only a little (baby cobra).
+  - name: Upward-facing dog
+    sanskrit: Urdhva Mukha Svanasana
+    group: Backbends
+    how: From lying on your belly, straighten your arms and lift your chest and thighs off the floor, pressing through the tops of your feet.
+    benefits: Strengthens arms and back; opens chest and hips.
+    cautions: Back or wrist injury; pregnancy.
+    easier: Do Cobra instead.
+  - name: Bridge
+    sanskrit: Setu Bandhasana
+    group: Backbends
+    how: Lie on your back with knees bent and feet hip-width. Press into your feet and lift your hips, rolling up through the spine.
+    benefits: Strengthens glutes and legs; opens the chest.
+    cautions: "Neck injury: keep your head still."
+    easier: A block under your sacrum.
+  - name: Camel
+    sanskrit: Ustrasana
+    group: Backbends
+    how: Kneel with hips over knees. Hands on your lower back, lift your chest and lean back, reaching for your heels if they're within reach.
+    benefits: Opens the whole front body.
+    cautions: Back or neck injury; high or low blood pressure.
+    easier: Keep your hands on your lower back; tuck your toes.
+  - name: Locust
+    sanskrit: Salabhasana
+    group: Backbends
+    how: Lie on your belly with arms by your sides. Lift your chest, arms and legs off the floor, looking down.
+    benefits: Strengthens the whole back of the body; improves posture.
+    cautions: Back injury; pregnancy.
+    easier: Lift chest only, then legs only.
+  - name: Bow
+    sanskrit: Dhanurasana
+    group: Backbends
+    how: Lying on your belly, bend your knees and hold your ankles. Kick your feet into your hands to lift chest and thighs.
+    benefits: Opens chest, shoulders and hip flexors.
+    cautions: Back or neck injury; pregnancy.
+    easier: One side at a time, or a strap around the ankles.
+  # Inversions
+  - name: Legs up the wall
+    sanskrit: Viparita Karani
+    group: Inversions
+    how: Sit side-on to a wall, then swing your legs up as you lie back. Rest your arms by your sides.
+    benefits: Calms the nervous system; eases tired legs.
+    cautions: Glaucoma; late pregnancy.
+    easier: A folded blanket under your hips, legs a little away from the wall.
+  - name: Supported shoulderstand
+    sanskrit: Salamba Sarvangasana
+    group: Inversions
+    how: With blankets under your shoulders, lie back, lift your legs and hips and support your back with your hands.
+    benefits: Calming; strengthens the shoulders and core.
+    cautions: Neck injury, high blood pressure, glaucoma, menstruation, pregnancy. Learn it with a teacher.
+    easier: Legs up the wall.
+  - name: Plough
+    sanskrit: Halasana
+    group: Inversions
+    how: From shoulderstand, lower your feet over your head toward the floor behind you.
+    benefits: Stretches the back and shoulders.
+    cautions: As for shoulderstand. Learn it with a teacher.
+    easier: Feet on a chair or blocks.
+  - name: Dolphin
+    sanskrit: Ardha Pincha Mayurasana
+    group: Inversions
+    how: From forearms and knees, tuck your toes and lift your hips like Downward dog, forearms parallel.
+    benefits: Strengthens shoulders and core; prepares for forearm stand.
+    cautions: Shoulder or neck injury.
+    easier: Keep your knees bent.
+  # Restorative
+  - name: Child's pose
+    sanskrit: Balasana
+    group: Restorative
+    how: Kneel, sit back on your heels and fold forward, forehead to the floor, arms forward or by your sides.
+    benefits: A resting pose; gently stretches back and hips.
+    cautions: Knee injury; pregnancy (knees wide).
+    easier: A bolster along your body, or a cushion behind your knees.
+  - name: Supported child's pose
+    sanskrit: Salamba Balasana
+    group: Restorative
+    how: As child's pose, with a bolster lengthways between your knees to rest your chest and turn your head to one side.
+    benefits: Deeply relaxing; eases the back.
+    cautions: Knee injury.
+    easier: Blankets on the bolster to bring it higher.
+  - name: Reclined bound angle
+    sanskrit: Supta Baddha Konasana
+    group: Restorative
+    how: Lie back over a bolster with the soles of your feet together and knees supported by blocks.
+    benefits: Opens hips and chest; restful.
+    cautions: Groin or knee injury.
+    easier: Higher support under the knees.
+  - name: Reclined twist
+    sanskrit: Supta Matsyendrasana
+    group: Restorative
+    how: Lying on your back, draw one knee across your body toward the floor and open the arms wide.
+    benefits: Releases the back; gently massages the belly.
+    cautions: Spinal injury.
+    easier: A cushion under the bent knee.
+  - name: Happy baby
+    sanskrit: Ananda Balasana
+    group: Restorative
+    how: Lying on your back, bend your knees toward your armpits and hold the outsides of your feet.
+    benefits: Releases the lower back and hips.
+    cautions: Knee injury; pregnancy.
+    easier: Hold the backs of your thighs.
+  - name: Supported fish
+    sanskrit: Salamba Matsyasana
+    group: Restorative
+    how: Lie back over a bolster or blocks placed under your shoulder blades, letting your chest open and arms rest.
+    benefits: Opens the chest; eases a rounded upper back.
+    cautions: "Neck injury: support your head."
+    easier: Lower support.
+  - name: Corpse
+    sanskrit: Savasana
+    group: Restorative
+    how: Lie on your back, legs relaxed and apart, arms by your sides with palms up. Close your eyes and let everything go.
+    benefits: Deep rest; lets the practice settle.
+    cautions: Late pregnancy (lie on your side).
+    easier: A bolster under your knees, a blanket over you.

@@ -59,3 +59,16 @@ def test_ledger(settings: Settings) -> None:
     assert doc["organisation"]["country"] == "AU" and doc["lock_through"] < doc["bank"]["since"]
     repeat = doc["repeats"][0]["document"]
     assert any(b["key"] == repeat for b in doc["bills"])
+
+
+def test_members(settings: Settings) -> None:
+    doc = run(settings)["apps"]["members"]["records"]
+    members = {m["key"] for m in doc["members"]}
+    products = {p["key"] for p in doc["products"]}
+    assert all(o["member"] in members and o["product"] in products for o in doc["orders"])
+    assert all(c["unlocked_by"] == sorted(products) or set(c["unlocked_by"]) == products for c in doc["collections"])
+    files = [f for c in doc["collections"] for i in c["items"] for f in i["files"]]
+    assert [f["filename"] for f in files] == ["yoga-basics.pdf", "pose-library.pdf"]
+    assert files[1]["markdown"].count("### ") == 36  # every pose
+    assert doc["signin_code"] == settings.member_code
+    assert "sarah" in members
