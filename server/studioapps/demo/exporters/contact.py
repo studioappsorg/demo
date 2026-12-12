@@ -9,7 +9,7 @@ from typing import Any
 
 from ..config import Settings
 from ..world import Person, World
-from . import iso, money
+from . import iso, money, unsubscribed
 
 MANAGER = "priya"
 """Who looks after people, owns deals and sends follow-ups: the studio manager, who signs in."""
@@ -78,15 +78,14 @@ def export(w: World, settings: Settings) -> dict[str, Any]:
 
     # People: members, enquiries, workplace contacts and the instructors.
     instructors = {s["key"] for s in w.scenario["people"]["staff"] if s.get("instructor")}
-    unsubscribed = 0
+    gone = set(unsubscribed(w))
     for p in sorted(w.people.values(), key=lambda p: p.key):
         if p.kind == "staff" and p.key not in instructors:
             continue
         marketing = "granted" if p.newsletter else "unknown"
         do_not_email = False
-        if p.kind == "member" and not w.active(p.key) and unsubscribed < 3 and rng.random() < 0.1:
+        if p.key in gone:
             marketing, do_not_email = "withdrawn", True
-            unsubscribed += 1
         notes = p.injury and f"Injury or condition: {p.injury}"
         records["people"].append({
             "key": p.key, "first_name": p.first, "last_name": p.last, "email": p.email, "phone": p.phone,

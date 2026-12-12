@@ -7,6 +7,7 @@ and its exporter both exist; until then the hub reports it as skipped.
 
 from __future__ import annotations
 
+import random
 from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any
@@ -32,14 +33,25 @@ def money(amount: float) -> str:
     return f"{amount:.2f}"
 
 
+def unsubscribed(w: World) -> list[str]:
+    """Three lapsed members who asked for no more email. Contact marks them withdrawn; Campaign
+    has them unsubscribe from the newsletter."""
+    rng = random.Random(f"{w.business['seed']}-unsubscribed")
+    lapsed = sorted(
+        p.key for p in w.people.values() if p.key.startswith("member-") and p.newsletter and not w.active(p.key)
+    )
+    return sorted(rng.sample(lapsed, min(3, len(lapsed))))
+
+
 def _register() -> None:
-    from . import bookings, contact, forms, ledger, members
+    from . import bookings, campaign, contact, forms, ledger, members
 
     EXPORTERS["contact"] = contact.export
     EXPORTERS["ledger"] = ledger.export
     EXPORTERS["members"] = members.export
     EXPORTERS["bookings"] = bookings.export
     EXPORTERS["forms"] = forms.export
+    EXPORTERS["mail"] = campaign.export
 
 
 _register()
