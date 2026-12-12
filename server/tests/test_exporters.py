@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 from typing import Any
 
 from studioapps.demo import builder
@@ -88,7 +89,7 @@ def test_bookings(settings: Settings) -> None:
                 seen.setdefault(s[field], []).append((s["start"], s["end"]))
         for spans in seen.values():
             spans.sort()
-            assert all(b[0] >= a[1] for a, b in zip(spans, spans[1:], strict=False))
+            assert all(b[0] >= a[1] for a, b in itertools.pairwise(spans))
     taken: dict[str, int] = {}
     for p in doc["places"]:
         assert p["session"] in sessions
