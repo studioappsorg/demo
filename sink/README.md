@@ -46,6 +46,21 @@ In the demo install's StudioHub, **Settings > Email**:
 Then the Demo module's screen shows "Email goes to the mail sink" and lets you load the sample
 business. The Demo module's `DEMO_SINK_HOST` (its catalog entry sets it) must be the same host.
 
+## On the demo server itself
+
+For a single demo server, the sink can run on it with no open port and no certificate for SMTP:
+`docker-compose.same-server.yml` puts Mailpit on the `studioapps` Docker network with the alias
+`sink.getstudioapps.com`, so StudioHub and the apps reach it by that name inside the server and
+the Demo module's `DEMO_SINK_HOST` stays as it is. Only its web page goes through Caddy.
+
+1. Install StudioHub first (it makes the `studioapps` network and the shared Caddy).
+2. Copy this folder to `/opt/studioapps/sink` and make `config/smtp-users` and `config/ui-users`.
+3. `docker compose -f docker-compose.same-server.yml up -d`
+4. Give the web page a name: an A record such as `sink.yourdemodomain.com`, and a Caddy site
+   `sink.yourdemodomain.com { reverse_proxy mailpit:8025 }`.
+5. In StudioHub, Settings > Email: Mail server `sink.getstudioapps.com`, port `587`, security
+   None, and a line from `config/smtp-users`.
+
 ## Running it beside one demo server instead
 
 The same files work on the demo server itself. Use the server's own name for `SINK_HOST`, or point

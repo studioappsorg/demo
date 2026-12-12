@@ -1,0 +1,31 @@
+# The mail sink on the demo server itself, reached only inside Docker: no open SMTP port, no
+# certificate. StudioHub and the apps send to "sink.getstudioapps.com", which this network alias
+# answers on this server, so the Demo module's DEMO_SINK_HOST needs no change.
+# See README.md, "On the demo server itself".
+#
+#   docker compose -f docker-compose.same-server.yml up -d
+
+services:
+  mailpit:
+    image: axllent/mailpit:v1.34
+    container_name: mailpit
+    restart: unless-stopped
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_MAX_MESSAGES: "20000"
+      MP_SMTP_BIND_ADDR: 0.0.0.0:587
+      MP_SMTP_AUTH_FILE: /config/smtp-users
+      MP_SMTP_AUTH_ALLOW_INSECURE: "true"   # no TLS inside the server, so allow logins without it
+      MP_UI_BIND_ADDR: 0.0.0.0:8025
+      MP_UI_AUTH_FILE: /config/ui-users
+      # No MP_SMTP_RELAY_* settings: Mailpit has nowhere to deliver mail onwards. Keep it that way.
+    volumes:
+      - ./data:/data
+      - ./config:/config:ro
+    networks:
+      studioapps:
+        aliases: [sink.getstudioapps.com]
+
+networks:
+  studioapps:
+    external: true
