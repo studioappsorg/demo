@@ -5,7 +5,8 @@ The Studio Apps **Demo module**: install it from StudioHub's catalog into a new 
 (**Swan River Yoga**, a Perth yoga studio) for a demo or a trial. It resets itself every night, so
 today's timetable is always today. MIT licensed.
 
-Design: [`docs/Demo-Design.md`](docs/Demo-Design.md). Each app's sample data format:
+Design: [`docs/Demo-Design.md`](docs/Demo-Design.md). Putting a demo online:
+[`docs/Demo-Site-Setup.md`](docs/Demo-Site-Setup.md). Each app's sample data format:
 [`docs/formats/`](docs/formats/). The mail sink every demo sends to: [`sink/`](sink/).
 
 ## How it works
