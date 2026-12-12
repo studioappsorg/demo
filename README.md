@@ -7,16 +7,16 @@ today's timetable is always today. MIT licensed.
 
 Design: [`docs/Demo-Design.md`](docs/Demo-Design.md). Putting a demo online:
 [`docs/Demo-Site-Setup.md`](docs/Demo-Site-Setup.md). Each app's sample data format:
-[`docs/formats/`](docs/formats/). The mail sink every demo sends to: [`sink/`](sink/).
+[`docs/formats/`](docs/formats/).
 
 ## How it works
 
 - Demo is a StudioHub app marked `demo_module`. It builds the sample business (a year of
-  members, packs, classes and the journeys in the design) and hands it to StudioHub (0.10.0 or
+  members, packs, classes and the journeys in the design) and hands it to StudioHub (0.11.0 or
   later), which loads it into each app that has a demo loader. See StudioHub's README,
   "Demo accounts".
-- It only goes into a **new account**, and only when the account's email goes to the **mail sink**
-  (Settings > Email > Mail server, `sink.getstudioapps.com`), so nothing real is replaced and no
+- It only goes into a **new account**, so nothing real is replaced, and it brings its own **mail
+  sink** (Mailpit, inside its container): loading points the account's email at it, so no
   email reaches anyone.
 - Visitors sign in with the **demo logins** shown on the Demo screen (everyday roles, so they can't
   change email, domains or people). Your Owner login stays private.
@@ -30,7 +30,8 @@ StudioHub's runner sets `STUDIO_HUB_URL`, `STUDIO_APP_CREDENTIAL`, `STUDIO_BASE_
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `DEMO_SINK_HOST` | `sink.getstudioapps.com` | The mail sink. Nothing loads unless the account sends through it |
+| `DEMO_SINK_PORT` | `1025` | Where the mail sink takes email from the other apps, inside StudioHub's network |
+| `DEMO_SINK_MAX` | `20000` | How many emails the sink keeps (the oldest go first) |
 | `DEMO_PASSWORD` | `demo-studio-2026` | The password every demo login gets (it's published) |
 | `DEMO_MEMBER_CODE` | `246810` | The 6-digit code sample members sign in to Members with (it's published) |
 | `DEMO_RESET_AT` | `02:00` | The nightly reset, in the business's time zone; each account can choose another |

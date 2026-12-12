@@ -41,6 +41,20 @@
       <label class="row"><input type="time" id="reset-at" step="60"> <span class="muted" id="tz"></span></label>
       <div class="actions"><button type="button" id="save-choices" class="secondary">Save</button></div>
     </section>
+    <section class="panel wide" id="mail">
+      <h2>Email the demo sent</h2>
+      <p class="muted">Every email from the demo stops here: booking confirmations, newsletters, replies in Inbox. None of it reaches anyone.</p>
+      <div class="row mail-tools">
+        <input type="search" id="mail-search" placeholder="Search subject, sender, recipient" autocomplete="off">
+        <button type="button" id="mail-refresh" class="secondary">Refresh</button>
+        <button type="button" id="mail-clear" class="danger">Delete all</button>
+      </div>
+      <div class="mail">
+        <ul id="mail-list" class="mail-list"><li class="muted">Nothing yet.</li></ul>
+        <div id="mail-view" class="mail-view muted">Choose an email to read it.</div>
+      </div>
+      <div class="actions"><button type="button" id="mail-more" class="secondary" hidden>Older</button></div>
+    </section>
     <section class="panel wide" id="runs">
       <h2>What happened</h2>
       <div id="run-list" class="muted">Nothing loaded yet.</div>

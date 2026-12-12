@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0
+
+- **Its own mail sink.** Mailpit now runs inside Demo, so there's nothing to set up for email:
+  loading the sample business points the account's email at Demo's sink (StudioHub does it, on
+  every load and reset), and nothing the demo sends reaches anyone. No sink server, DNS, Caddy site
+  or passwords. Mailpit is fetched when the image is built and checked against its release
+  checksum.
+- **Email the demo sent**, on the Demo screen: newest first, searchable, each email shown as it
+  arrived (in a sandboxed frame), with Delete all. Only the Owner sees it.
+- `DEMO_SINK_HOST` is gone; `DEMO_SINK_PORT` and `DEMO_SINK_MAX` replace it. Needs StudioHub 0.11.0.
+
 ## 0.1.0
 
 - **The Demo module:** a StudioHub app (`demo_module`) with one screen for the account's Owner:
