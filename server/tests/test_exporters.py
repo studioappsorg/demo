@@ -137,3 +137,24 @@ def test_campaign(settings: Settings) -> None:
         p["key"] for p in run(settings)["apps"]["contact"]["records"]["people"] if p["marketing"] == "withdrawn"
     }
     assert withdrawn <= {k for k, c in contacts.items() if any(m["status"] == "unsubscribed" for m in c["lists"])}
+
+
+def test_pages(settings: Settings) -> None:
+    doc = run(settings)["apps"]["pages"]["records"]
+    template = doc["site"]["template"]
+    assert template["format"] == "studiosite/1"
+    slugs = {p["slug"] for p in template["pages"]}
+    assert {"/", "/timetable", "/pricing", "/instructors", "/blog"} <= slugs
+    posts = template["collections"][0]["items"]
+    assert len(posts) == 8 and len({p["values"]["category"] for p in posts}) == 3
+    # Every form the site embeds is one Forms has.
+    forms = {f["slug"] for f in run(settings)["apps"]["forms"]["records"]["forms"]}
+    embedded = {
+        s["values"]["form"]["slug"] for p in template["pages"] for s in p["sections"] if s["component"] == "studio/form"
+    }
+    assert embedded and embedded <= forms
+    # Visits: six months by day, and the detailed ones from documentation addresses only.
+    visits = doc["visits"]
+    assert len(visits["days"]) == 183
+    assert all(v["ip"].startswith(("192.0.2.", "198.51.100.", "203.0.113.")) for v in visits["visits"])
+    assert all(v["started_at"] <= v["views"][-1]["at"] for v in visits["visits"])
