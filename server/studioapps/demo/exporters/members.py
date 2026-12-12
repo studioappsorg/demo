@@ -44,6 +44,7 @@ def export(w: World, settings: Settings) -> dict[str, Any]:
     for pack in packs.values():
         products.append({
             "key": f"pack-{pack['key']}", "name": pack["name"], "slug": pack_slug(pack["key"]), "type": "membership",
+            "template": "intro_offer" if pack.get("once") else "unlimited" if not pack["classes"] else "class_pack",
             "summary": pack["about"],
             "description": f"{pack['about']}\n\nBook classes with your credits in Bookings. Opens Yoga Basics and the"
             " Pose Library while it lasts.",
@@ -115,6 +116,7 @@ def export(w: World, settings: Settings) -> dict[str, Any]:
                 )
 
     return {"records": {
+        "business_types": ["classes", "digital"],
         "members": members, "products": products, "collections": collections, "orders": orders,
         "downloads": fetched, "signin_code": settings.member_code,
     }}  # fmt: skip
