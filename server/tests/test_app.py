@@ -110,4 +110,6 @@ def test_people_get_every_apps_everyday_role(settings: Settings) -> None:
     run = builder.build(settings, NOW)
     jordan = next(p for p in run["people"] if p["key"] == "jordan")
     assert jordan["apps"] == {"*": "default", "ledger": "accountant"}
+    priya = next(p for p in run["people"] if p["key"] == "priya")
+    assert priya["apps"] == {"*": "default", "bookings": "manager"}  # sees and runs everyone's bookings
     assert all(p["password"] == settings.password for p in run["people"])

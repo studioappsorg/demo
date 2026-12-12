@@ -56,7 +56,8 @@ def settings_sections(w: world.World) -> dict[str, dict[str, Any]]:
 
 def people(w: world.World, password: str) -> list[dict[str, Any]]:
     """Who signs in to StudioHub: staff with a login, each with every app's everyday role,
-    and the bookkeeper read-only in Ledger."""
+    the studio manager a Manager in Bookings (everyone's bookings and classes, from Bookings 0.22.0;
+    older versions treat her as a team member), and the bookkeeper read-only in Ledger."""
     out = []
     for person in w.staff():
         if not person.login:
@@ -64,6 +65,8 @@ def people(w: world.World, password: str) -> list[dict[str, Any]]:
         roles: dict[str, str] = {"*": "default"}
         if person.login == "accountant":
             roles["ledger"] = "accountant"
+        else:
+            roles["bookings"] = "manager"
         out.append({"key": person.key, "name": person.name, "email": person.email, "password": password, "apps": roles})
     return out
 
