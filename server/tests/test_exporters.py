@@ -158,3 +158,21 @@ def test_pages(settings: Settings) -> None:
     assert len(visits["days"]) == 183
     assert all(v["ip"].startswith(("192.0.2.", "198.51.100.", "203.0.113.")) for v in visits["visits"])
     assert all(v["started_at"] <= v["views"][-1]["at"] for v in visits["visits"])
+
+
+def test_inbox(settings: Settings) -> None:
+    doc = run(settings)["apps"]["inbox"]["records"]
+    boxes = {m["key"] for m in doc["mailboxes"]}
+    assert "hello" in boxes and {s["key"] for s in doc["staff"]} <= boxes
+    ids = {m["message_id"] for m in doc["messages"]}
+    for m in doc["messages"]:
+        assert m["mailbox"] in boxes and m["folder"] in ("inbox", "sent", "junk", "archive")
+        assert all(a.get("mailbox", m["mailbox"]) in boxes for a in [m["from"], *m["to"]])
+        assert m["in_reply_to"] is None or m["in_reply_to"] in ids
+        # What we sent is in Sent and from the mailbox itself.
+        assert (m["folder"] == "sent") == (m["from"] == {"mailbox": m["mailbox"]})
+    # The people writing in are the business's own: Sarah and Megan among them.
+    senders = {a["email"] for m in doc["messages"] for a in [m["from"]] if "email" in a}
+    people = run(settings)["apps"]["contact"]["records"]["people"]
+    emails = {p["email"] for p in people}
+    assert {"member@swanriveryoga.example", "megan.price@coastline-eng.example"} <= senders & emails

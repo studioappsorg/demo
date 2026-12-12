@@ -1,0 +1,141 @@
+# Inbox: mail threads (docs/formats/inbox.md). `mailbox` is where the thread lives: `hello` (the shared
+# hello@ mailbox) or a staff key (their own mailbox). In each message `from` is a person key, `us` (the
+# mailbox itself: the message is in Sent), a crowd member (`member:3`), or a literal "Name <address>".
+# `at` is days ago and a local time; `seen: false` leaves it unread; `flagged: true` stars it.
+threads:
+  # hello@ — the studio's shared mailbox
+  - mailbox: hello
+    subject: Workplace yoga for our team
+    messages:
+      - { from: coastline, at: [62, "09:12"], body: "Hi,\n\nWe're an engineering firm in West Perth with about 14 staff. We'd love a weekly yoga session in our boardroom at lunchtime. Is that something you do, and roughly what would it cost?\n\nThanks,\nMegan Price\nOffice Manager, Coastline Engineering" }
+      - { from: us, at: [62, "11:40"], body: "Hi Megan,\n\nYes, we'd love to. Tom runs our workplace sessions: an hour, weekly or fortnightly, for up to fifteen people, with mats provided. It's $180 a session plus GST, invoiced monthly.\n\nWould a trial session help the team decide?\n\nPriya\nSwan River Yoga" }
+      - { from: coastline, at: [60, "14:03"], body: "A trial would be great. Could Tom do a Thursday at 12:30? The boardroom is free then." }
+      - { from: us, at: [59, "08:55"], body: "Thursday 12:30 works. Tom will arrive at 12:15 to set up. See you then!" }
+      - { from: coastline, at: [52, "16:20"], body: "The team loved it. Can we go weekly from next month? Please send the paperwork through.\n\nMegan" }
+      - { from: us, at: [51, "10:05"], body: "Wonderful! I've sent the first invoice through and booked Tom in every Thursday. Thanks Megan." }
+  - mailbox: hello
+    subject: First class nerves
+    messages:
+      - { from: sarah, at: [76, "20:41"], body: "Hello! I've never done yoga and I'm a bit nervous. Which class should I start with, and do I need to bring anything?\n\nSarah" }
+      - { from: us, at: [75, "09:10"], body: "Hi Sarah,\n\nGentle Hatha on Monday, Wednesday or Friday at 9:30 is perfect for a first class. We have mats and props, so just bring water and wear something comfy. The Intro pack (3 classes for $39) is a good way to start.\n\nOur blog post 'What to expect at your first yoga class' might help too.\n\nPriya" }
+      - { from: sarah, at: [75, "12:02"], body: "Thank you, that's really reassuring. See you Wednesday!" }
+  - mailbox: hello
+    subject: Pausing my pack while I travel
+    messages:
+      - { from: daniel, at: [140, "07:31"], body: "Hi team, I'm away for five weeks from next Monday. Can I pause my 10-class pack?\n\nDaniel" }
+      - { from: us, at: [139, "09:45"], body: "Hi Daniel, of course: we'll add five weeks to your pack's expiry. Have a great trip!" }
+  - mailbox: hello
+    subject: Is pregnancy yoga OK in the first trimester?
+    messages:
+      - { from: "member:4", at: [33, "18:22"], body: "Hi, I'm 10 weeks pregnant. Is it safe to join the pregnancy class now, or should I wait?" }
+      - { from: us, at: [32, "09:30"], body: "Congratulations! Lena's Pregnancy class welcomes every trimester. Please check with your midwife or doctor first, and let Lena know how far along you are when you arrive." }
+  - mailbox: hello
+    subject: Lost property — grey hoodie
+    messages:
+      - { from: "member:9", at: [18, "19:05"], body: "I think I left a grey hoodie in the main studio after Saturday's 7:30 class. Has anyone handed it in?" }
+      - { from: us, at: [17, "08:20"], body: "Yes, it's on the hook by the door. We'll keep it there until you're next in." }
+  - mailbox: hello
+    subject: Gift voucher for my mum
+    messages:
+      - { from: "member:12", at: [24, "13:14"], body: "Do you sell gift vouchers? I'd like to give my mum a 5-class pack for her birthday." }
+      - { from: us, at: [24, "15:50"], body: "We do! Buy the 5-class pack in her name on our Pricing page, or reply with her email and we'll set it up for you." }
+      - { from: "member:12", at: [23, "09:02"], body: "Perfect, I'll do it online. Thanks!" }
+  - mailbox: hello
+    subject: Mats and blocks order
+    messages:
+      - { from: "Kira at Zen Supply <orders@zensupply.example>", at: [45, "10:00"], body: "Hi Swan River Yoga,\n\nThanks for your order: 10 cork blocks, 6 bolsters and 12 mats. They'll ship on Thursday. Your invoice is attached to the next email.\n\nKira\nZen Supply" }
+      - { from: us, at: [45, "11:15"], body: "Thanks Kira. Could you deliver before 9am or after 7:30pm so we're not mid-class?" }
+      - { from: "Kira at Zen Supply <orders@zensupply.example>", at: [44, "09:30"], body: "No problem, the driver will come at 8:30." }
+  - mailbox: hello
+    subject: Can I bring my teenage son?
+    messages:
+      - { from: "member:15", at: [9, "17:48"], body: "My son is 15 and keen to try yoga. Can he come to Vinyasa with me?" }
+      - { from: us, at: [8, "09:05"], body: "He'd be very welcome from 14 with a parent. Hatha or Gentle Hatha are good first classes for him." }
+  - mailbox: hello
+    subject: Waiting list for Thursday Power
+    flagged: true
+    seen: false
+    messages:
+      - { from: "member:21", at: [2, "21:10"], body: "Thursday's 6pm Power class is full again. Is there any chance of a second class, or can I join the waiting list?" }
+  - mailbox: hello
+    subject: Parking near the studio
+    messages:
+      - { from: liam, at: [150, "16:40"], body: "Where's the best place to park for the 6am class?" }
+      - { from: us, at: [150, "17:30"], body: "Street parking on Riverside Walk is free before 8am, and the council car park on Hay Street is two minutes away." }
+  - mailbox: hello
+    subject: Feedback about Sunday Yin
+    messages:
+      - { from: nadia, at: [40, "19:20"], body: "Rafael's Sunday Yin is the highlight of my week. Thank you! Any chance of a second Yin class during the week?" }
+      - { from: us, at: [39, "10:00"], body: "Thanks Nadia, that's lovely to hear. We'll pass it on to Rafael, and we're looking at a Wednesday evening Yin with Mei." }
+  - mailbox: hello
+    subject: My pack has expired — can I still book?
+    messages:
+      - { from: grace, at: [55, "08:15"], body: "Hi, I tried to book but it says my pack has expired. Do I need to buy a new one?" }
+      - { from: us, at: [55, "09:20"], body: "Hi Grace, yes, your 5-class pack ran out last month. Any new pack opens booking straight away, and your downloads too. We'd love to see you back!" }
+  - mailbox: hello
+    subject: Website enquiry form
+    messages:
+      - { from: "member:27", at: [5, "12:31"], body: "Do you run any beginners' courses? I'd rather learn the basics properly before joining a normal class." }
+  - mailbox: hello
+    subject: Your invoice from Riverside Cleaning
+    messages:
+      - { from: "Riverside Cleaning <accounts@riversideclean.example>", at: [12, "07:00"], body: "Hi, your December invoice is ready: $480.00 for eight cleans. Thank you for your business." }
+  - mailbox: hello
+    folder: junk
+    seen: false
+    subject: Grow your studio with 10,000 Instagram followers!!!
+    messages:
+      - { from: "Growth Hacks <growth@followers-fast.example>", at: [3, "03:12"], body: "Get 10,000 followers in a week. Reply YES to start." }
+
+  # Priya's own mailbox — instructors and cover
+  - mailbox: priya
+    subject: Away next Wednesday
+    messages:
+      - { from: mei, at: [6, "18:05"], body: "Hi Priya, I'm away next Wednesday for a family wedding. Could someone cover my Yin?\n\nMei" }
+      - { from: us, at: [6, "19:30"], body: "No problem Mei, I'll ask Hannah." }
+      - { from: hannah, at: [5, "08:40"], body: "Happy to take Mei's Yin next Wednesday. I'll use her usual sequence." }
+      - { from: us, at: [5, "09:10"], body: "Thanks Hannah! I've put you on the timetable as cover." }
+  - mailbox: priya
+    subject: Swap Saturday for Sunday?
+    messages:
+      - { from: tom, at: [28, "11:22"], body: "Could I swap my Saturday 7:30 for Sam's Sunday class this weekend? Sam's happy if you are." }
+      - { from: us, at: [28, "12:00"], body: "Fine by me, Tom. I'll update the timetable." }
+  - mailbox: priya
+    subject: New Power playlist
+    messages:
+      - { from: sam, at: [14, "06:55"], body: "Made a new playlist for Power, a bit faster. Let me know if anyone says it's too loud!" }
+  - mailbox: priya
+    subject: Pregnancy class props
+    messages:
+      - { from: lena, at: [21, "15:30"], body: "Could we get two more bolsters for the small studio? The Pregnancy class is full most weeks now." }
+      - { from: us, at: [21, "16:10"], body: "Good idea, I'll add them to the next Zen Supply order." }
+  - mailbox: priya
+    subject: Thursdays at Coastline
+    messages:
+      - { from: tom, at: [50, "14:15"], body: "Coastline went really well. Thursdays at 12:30 suit me every week. I've moved my Wednesday class so there's no clash." }
+  - mailbox: priya
+    subject: Summer timetable
+    seen: false
+    messages:
+      - { from: alex, at: [1, "20:30"], body: "Priya, can we talk about the summer timetable on Monday? I'm thinking an extra 6am Vinyasa on Tuesdays.\n\nAlex" }
+
+  # Jordan's mailbox — the books
+  - mailbox: jordan
+    subject: BAS for the quarter
+    messages:
+      - { from: alex, at: [70, "09:00"], body: "Hi Jordan, the quarter's BAS is due on the 28th. Is there anything you need from us?" }
+      - { from: us, at: [69, "10:30"], body: "All good, Alex. The bank feed is up to date. I'll have it lodged by the 20th." }
+  - mailbox: jordan
+    subject: Zen Supply invoice
+    messages:
+      - { from: priya, at: [43, "11:00"], body: "Forwarding the Zen Supply invoice for the new mats and blocks. It's been paid by card." }
+  - mailbox: jordan
+    subject: Coastline Engineering billing
+    messages:
+      - { from: priya, at: [51, "10:10"], body: "Coastline are going weekly: Tom every Thursday, $180 a session plus GST, invoiced monthly. Could you set up the repeating invoice?" }
+      - { from: us, at: [51, "13:45"], body: "Done. It goes out on the 1st of each month." }
+  - mailbox: jordan
+    subject: Cleaning invoice
+    seen: false
+    messages:
+      - { from: priya, at: [11, "09:00"], body: "December's cleaning invoice from Riverside Cleaning: $480. Ok to pay?" }

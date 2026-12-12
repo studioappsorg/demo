@@ -44,7 +44,7 @@ def unsubscribed(w: World) -> list[str]:
 
 
 def _register() -> None:
-    from . import bookings, campaign, contact, forms, ledger, members, pages
+    from . import bookings, campaign, contact, forms, inbox, ledger, members, pages
 
     EXPORTERS["contact"] = contact.export
     EXPORTERS["ledger"] = ledger.export
@@ -53,6 +53,7 @@ def _register() -> None:
     EXPORTERS["forms"] = forms.export
     EXPORTERS["mail"] = campaign.export
     EXPORTERS["pages"] = pages.export
+    EXPORTERS["inbox"] = inbox.export
 
 
 _register()
