@@ -33,11 +33,12 @@ def money(amount: float) -> str:
 
 
 def _register() -> None:
-    from . import contact, ledger, members
+    from . import bookings, contact, ledger, members
 
     EXPORTERS["contact"] = contact.export
     EXPORTERS["ledger"] = ledger.export
     EXPORTERS["members"] = members.export
+    EXPORTERS["bookings"] = bookings.export
 
 
 _register()

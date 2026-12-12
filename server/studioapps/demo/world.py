@@ -522,7 +522,7 @@ def _journeys(world: World, rng: random.Random) -> None:
     megan.source = "website"
     world.marks["workplace_company"] = megan.company
     start = today - timedelta(days=21)
-    while start.weekday() != 2:  # Wednesdays
+    while start.weekday() != 3:  # Thursdays (Tom teaches at 12:15 on Wednesdays)
         start += timedelta(days=1)
     for week in range(8):
         day = start + timedelta(weeks=week)
