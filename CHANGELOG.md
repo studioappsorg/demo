@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7
+
+- Swan River Yoga tells Bookings (0.28.0) that its staff are Instructors.
+
 ## 0.2.6
 
 - Swan River Yoga's **classes take a class from a pack** (Bookings 0.26.0 and Members 0.11.0):

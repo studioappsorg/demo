@@ -3,6 +3,10 @@
 What Demo sends Bookings' `POST /_studio/accounts/{account}/demo/load` in `records`. The common
 fields and conventions are in `README.md`.
 
+`business.staff`, `{one, many}`, says what the business calls its staff ("Instructor",
+"Instructors"); Bookings 0.28.0 uses it for its staff page, buttons and emails. Swan River Yoga
+sends Instructor and Instructors.
+
 | Record | Fields |
 | --- | --- |
 | `team` | `{key, name, email, weekly_email}`: team members. One whose key is in `people` is linked to that StudioHub person; the rest are team members who can be booked but don't sign in. Each gets a calendar link; `weekly_email` true for those who get next week's classes on Sunday (Bookings 0.26.0) |
