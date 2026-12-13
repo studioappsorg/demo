@@ -129,7 +129,9 @@ def export(w: World, settings: Settings) -> dict[str, Any]:
             "booked_at": iso(start - timedelta(days=rng.randint(3, 14))),
         })  # fmt: skip
 
-    return {"records": {
+    # What Swan River Yoga calls its staff (Bookings 0.28: Settings > Business).
+    staff = w.business.get("staff") or {"one": "Instructor", "many": "Instructors"}
+    return {"business": {"staff": staff}, "records": {
         "team": team,
         "rooms": [{"key": r["key"], "name": r["name"], "capacity": r["capacity"]} for r in rooms.values()],
         "types": types, "timetable": timetable, "customers": sorted(customers.values(), key=lambda c: c["key"]),
