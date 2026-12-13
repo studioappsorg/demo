@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.6
+
+- Swan River Yoga's **classes take a class from a pack** (Bookings 0.26.0 and Members 0.11.0):
+  every place says whether its class is held, used or given back, and Members shows the same
+  classes on each member's pack. Sarah has one class left and one held for Monday's Vinyasa.
+- **Tuesday's full Power class has a waiting list**: someone cancelled an hour ago, so their place
+  is offered to Liam until a couple of hours from the load; Nadia and another wait behind him.
+- **Instructors have calendar links**, and Priya and Mei get the weekly email of their classes.
+
 ## 0.2.5
 
 - The yoga packs **give classes** in Members (0.7.0 and later): 3, 5, 10 or 20, or unlimited for the

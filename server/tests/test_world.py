@@ -47,8 +47,10 @@ def test_credits_add_up() -> None:
     for order in w.orders:
         if order.credits:
             assert order.used <= order.credits, order
-    places = [p for s in w.sessions for p in s.places if p.order]
-    assert all(p.status != "cancelled" for p in places)  # a cancelled place gives its credit back
+    # A cancelled place gives its credit back: only the one cancelled in time an hour ago (whose place
+    # is offered to the waiting list) still names the pack it went back to.
+    places = [p for s in w.sessions for p in s.places if p.order and p.status == "cancelled"]
+    assert len(places) == 1 and places[0].cancelled_at == w.now - timedelta(hours=1)
 
 
 def test_the_journeys() -> None:
@@ -66,7 +68,9 @@ def test_the_journeys() -> None:
     covered = next(s for s in w.sessions if s.key == w.marks["covered"])
     assert (covered.instructor, covered.cover_for) == ("hannah", "mei")
     full = next(s for s in w.sessions if s.key == w.marks["full"])
-    assert full.taken() == full.capacity and len(full.waitlist) == 3
+    # One place came free an hour ago and is offered to the first in line, so it's still full.
+    assert full.taken() == full.capacity - 1 and len(full.waitlist) == 3
+    assert w.marks["offered"] == full.waitlist[0][0]
 
     workplace = [s for s in w.sessions if s.workplace]
     assert len(workplace) == 8 and any(s.starts < w.now for s in workplace) and any(s.starts > w.now for s in workplace)
