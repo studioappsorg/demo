@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.5
+
+- The yoga packs **give classes** in Members (0.7.0 and later): 3, 5, 10 or 20, or unlimited for the
+  unlimited month, lasting as long as the pack. Members shows Sarah her classes left.
+
 ## 0.2.4
 
 - Swan River Yoga **says what it sells** in Members (0.6.0 and later): classes first, then digital

@@ -45,6 +45,7 @@ def export(w: World, settings: Settings) -> dict[str, Any]:
         products.append({
             "key": f"pack-{pack['key']}", "name": pack["name"], "slug": pack_slug(pack["key"]), "type": "membership",
             "template": "intro_offer" if pack.get("once") else "unlimited" if not pack["classes"] else "class_pack",
+            "credits": int(pack["classes"]) or None, "credits_unlimited": not pack["classes"], "credit_kind": "class",
             "summary": pack["about"],
             "description": f"{pack['about']}\n\nBook classes with your credits in Bookings. Opens Yoga Basics and the"
             " Pose Library while it lasts.",
