@@ -104,8 +104,29 @@ def export(w: World, settings: Settings) -> dict[str, Any]:
         orders.append({
             "key": order.key, "member": order.person, "product": f"pack-{order.pack}",
             "amount": round(order.amount * 100), "paid_at": iso(order.paid_at),
-            "ends_at": iso(order.expires_at), "renewal": order.renewal,
+            "ends_at": iso(order.expires_at), "renewal": order.renewal, "used": order.used,
         })  # fmt: skip
+
+    # The classes each place took, as Bookings' places name them (exporters/bookings.py).
+    from .bookings import class_credit, credit_ref
+
+    class_bookings = []
+    for s in w.sessions:
+        if s.workplace:
+            continue
+        when = s.starts.astimezone(w.tz)
+        detail = f"{w.classes()[s.class_key]['name']}, {when:%a} {when.day} {when:%b} {when:%I:%M %p}".replace(
+            " 0", " "
+        )
+        for place in s.places:
+            state = class_credit(w, place, s.starts)
+            if state in ("", "waived"):
+                continue
+            class_bookings.append({
+                "member": place.person, "order": place.order, "ref": credit_ref(place), "at": iso(s.starts),
+                "booked_at": iso(place.booked_at), "settled_at": iso(place.cancelled_at), "state": state,
+                "detail": detail.replace("AM", "am").replace("PM", "pm"),
+            })  # fmt: skip
 
     fetched = []
     for key in sorted(buyers):
@@ -119,5 +140,6 @@ def export(w: World, settings: Settings) -> dict[str, Any]:
     return {"records": {
         "business_types": ["classes", "digital"],
         "members": members, "products": products, "collections": collections, "orders": orders,
+        "class_bookings": class_bookings,
         "downloads": fetched, "signin_code": settings.member_code,
     }}  # fmt: skip

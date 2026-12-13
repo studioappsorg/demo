@@ -554,3 +554,11 @@ def _journeys(world: World, rng: random.Random) -> None:
     others = [p.key for p in regulars if all(pl.person != p.key for pl in full.places)][:1]
     full.waitlist += [(k, full.starts - timedelta(hours=8)) for k in others]
     world.marks["full"] = full.key
+    # An hour ago someone cancelled in time, so the place is offered to the first in line (Liam)
+    # until a deadline: the class still shows as full.
+    gone = next((p for p in reversed(full.places) if p.status == "booked" and p.order and p.person != "sarah"), None)
+    if gone is not None:
+        gone.status, gone.cancelled_at = "cancelled", world.now - timedelta(hours=1)
+        order = next(o for o in world.orders if o.key == gone.order)
+        order.used = max(0, order.used - 1)
+        world.marks["offered"] = full.waitlist[0][0]
