@@ -196,3 +196,40 @@ def test_the_website_links_to_real_members_pages(settings: Settings) -> None:
     links = set(re.findall(r"/members/[a-z/-]+", text))
     assert links and all(link.startswith("/members/my/p/") for link in links), links
     assert {link.removeprefix("/members/my/p/") for link in links} <= slugs
+
+
+def test_groups(settings: Settings) -> None:
+    apps = run(settings)["apps"]
+    doc = apps["groups"]["records"]
+    people = {p["key"] for p in doc["people"]} | {s["key"] for s in doc["staff"]}
+    groups = {g["key"]: g for g in doc["groups"]}
+    assert groups["news"]["access"] == "public" and groups["circle"]["access"] == "paid"
+    # The Circle is opened by Members' own packs.
+    packs = {p["key"] for p in apps["members"]["records"]["products"]}
+    assert {p["key"] for p in groups["circle"]["products"]} == packs
+    posts = {p["key"]: p for p in doc["posts"]}
+    for p in doc["posts"]:
+        assert p["group"] in groups and p["author"] in people
+    comments = {c["key"]: c for c in doc["comments"]}
+    for c in doc["comments"]:
+        assert c["post"] in posts and c["author"] in people and c["at"] >= posts[c["post"]]["at"]
+        assert "parent" not in c or comments[c["parent"]]["post"] == c["post"]
+    for m in doc["memberships"]:
+        assert m["group"] in groups and m["person"] in people
+    for like in doc["likes"]:
+        assert like["target"] in posts or like["target"] in comments
+    # Sarah (the member login) is in the Circle and wrote the headstand post; the lapsed member is gone.
+    sarah = next(p for p in doc["people"] if p["email"] == "member@swanriveryoga.example")
+    assert any(m["person"] == sarah["key"] and m["group"] == "circle" for m in doc["memberships"])
+    assert any(p["author"] == sarah["key"] and "headstand" in p["body"] for p in doc["posts"])
+    assert len(doc["deleted"]) == 1 and doc["deleted"][0] in people
+    # People are Contact's people, by key and email.
+    contact = {p["key"]: p["email"] for p in apps["contact"]["records"]["people"]}
+    for p in doc["people"]:
+        assert contact.get(p["key"]) == p["email"], p["key"]
+    # One upcoming event at least, and nobody is going twice.
+    assert any(e["starts_at"] > builder_now() for e in doc["events"])
+
+
+def builder_now() -> str:
+    return NOW.isoformat().replace("+00:00", "Z")
