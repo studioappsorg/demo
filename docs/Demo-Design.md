@@ -243,12 +243,12 @@ Volumes are targets. Enough to fill lists, charts and paging, without clutter.
 - Embedded forms (Forms)
 - Visitor stats: 6 months of visits; IPs from documentation ranges only (192.0.2.x, 198.51.100.x, 203.0.113.x)
 
-### Groups (when the Groups app exists)
+### Groups
 - Public "Studio News" group: timetable changes, workshops, ~25 posts, readable without login
 - Private "Members' Circle": ~30 posts and comments, members with an active pack only
 - One revoked member, showing "Deleted account" on old posts
 
-The Demo module skips any app that isn't installed, so Groups joins the demo when it ships.
+Built in 0.2.8 (content/groups.yaml, exporters/groups.py). The Demo module skips any app that isn't installed.
 
 ### Inbox
 - Mailboxes for Alex, Priya, Tom, Mei (firstname@)

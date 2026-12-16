@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.8
+
+- **Groups joins the demo** (Groups 0.5.0): Swan River Yoga's public *Studio News* group, readable
+  without signing in, and the *Members' Circle*, opened by every class pack in Members and holding
+  every member with an active pack. Posts, replies, likes, an inversions workshop and a picnic in
+  its Events; Sarah's first-headstand post; and one lapsed member's old post, shown as Deleted
+  account. Sample data format: `docs/formats/groups.md`; the posts are in `content/groups.yaml`.
+
 ## 0.2.7
 
 - Swan River Yoga tells Bookings (0.28.0) that its staff are Instructors.

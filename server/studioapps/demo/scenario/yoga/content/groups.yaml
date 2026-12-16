@@ -1,0 +1,92 @@
+# Groups (Demo-Design §5, Groups): the public Studio News group and the members-only Members'
+# Circle. `at` is [days ago, local time]; negative days are still to come. Authors are staff keys,
+# `sarah`, `member:N` (the Nth active member, wrapping), or `lapsed` (someone whose pack ran out
+# long ago and who deleted their profile, so their post shows as "Deleted account").
+
+groups:
+  - key: news
+    name: Studio News
+    slug: studio-news
+    access: public
+    who_can_post: hosts
+    description: Timetable changes, workshops and news from Swan River Yoga.
+    about: |
+      What's happening at the studio: new classes, timetable changes, workshops and closures.
+      Anyone can read it; only the studio posts here. Join to hear about new posts by email.
+    rules: [Be kind, Questions about your booking go to hello@ rather than here]
+    created: 200
+  - key: circle
+    name: Members' Circle
+    slug: members-circle
+    access: paid
+    description: For members with an active class pack. Practice, questions and the odd headstand.
+    about: |
+      A place for members to share how practice is going, ask the instructors questions and find
+      someone to come to class with. You're in while your class pack or membership is active.
+    rules: [Be kind and assume good intent, No selling or promotions, Medical questions go to your doctor, not the group]
+    created: 190
+
+posts:
+  # Studio News
+  - { key: n1, group: news, author: alex, at: [3, "09:00"], pinned: true,
+      body: "**New timetable from next month.** Yin moves to Thursday evenings, and there's a new 6:00 am Vinyasa on Fridays. The full timetable is on the website." }
+  - { key: n2, group: news, author: priya, at: [9, "12:30"],
+      body: "We're closed for four days over the holidays. Packs don't count days we're closed, so nobody loses a class to them." }
+  - { key: n3, group: news, author: alex, at: [16, "18:00"],
+      body: "Inversions workshop next month: headstands and forearm stands, step by step, with the wall. Two hours, all levels welcome. Members, it's in the Members' Circle Events tab." }
+  - { key: n4, group: news, author: mei, at: [24, "10:15"],
+      body: "New in the Pose Library: a short guide to supported Child's Pose, with three ways to use a bolster." }
+  - { key: n5, group: news, author: priya, at: [33, "08:00"],
+      body: "The car park on Mill Street is being resurfaced this week. Park on the street or on the Kings Park side; we'll hold the door for anyone running late." }
+  - { key: n6, group: news, author: tom, at: [47, "17:45"],
+      body: "Workplace yoga is now running at three offices in the city. If your work might like a weekly session, ask your HR team to email us." }
+  - { key: n7, group: news, author: lena, at: [61, "11:00"],
+      body: "Pregnancy yoga has moved to Saturdays at 9:30 am, so partners can come to the last ten minutes of breathing practice." }
+  - { key: n8, group: news, author: alex, at: [88, "09:30"],
+      body: "We now have a second room. Gentle Hatha and Restorative have moved into it, so there's room for twenty on Monday nights." }
+
+  # Members' Circle
+  - { key: c1, group: circle, author: priya, at: [40, "08:00"], pinned: true,
+      body: "Welcome to the Members' Circle! Say hello, ask questions about your practice, and tell us what you'd like more of. The instructors read everything." }
+  - { key: c2, group: circle, author: sarah, at: [30, "19:40"],
+      body: "Did my first headstand today, against the wall in Tom's class! Three months ago I couldn't touch my toes." }
+  - { key: c3, group: circle, author: member:0, at: [21, "07:10"],
+      body: "Anyone want to car-pool to the 6:00 am Vinyasa from Cottesloe? I go Tuesdays and Thursdays." }
+  - { key: c4, group: circle, author: member:1, at: [14, "20:05"],
+      body: "What's the best way to practise at home on the days I can't get to class? 20 minutes, no props." }
+  - { key: c5, group: circle, author: mei, at: [11, "16:00"],
+      body: "A small thing for anyone with tight hips: try Reclining Bound Angle with a block under each knee for five minutes before bed. Let us know how you sleep." }
+  - { key: c6, group: circle, author: member:2, at: [6, "12:20"],
+      body: "Thank you Priya for the gentle class on Monday. My back is so much happier this week." }
+  - { key: c7, group: circle, author: lapsed, at: [150, "18:30"],
+      body: "Does anyone have a spare yoga strap they'd sell? Mine snapped." }
+
+comments:
+  - { key: k1, post: c2, author: member:3, at: [30, "20:02"], body: "Amazing! I'm still working up to it." }
+  - { key: k2, post: c2, author: tom, at: [30, "21:15"], body: "So proud of you Sarah. Next stop: away from the wall." }
+  - { key: k3, post: c2, author: sarah, at: [29, "07:30"], parent: k2, body: "Not yet!! But one day." }
+  - { key: k4, post: c3, author: member:4, at: [20, "18:00"], body: "I'm in Mosman Park and go Thursdays. Happy to share petrol." }
+  - { key: k5, post: c4, author: alex, at: [14, "21:00"],
+      body: "Sun salutations A and B, five rounds each, then Child's Pose and a few minutes lying down. It's in Yoga Basics, page 4." }
+  - { key: k6, post: c4, author: member:1, at: [13, "07:05"], parent: k5, body: "Perfect, thanks Alex." }
+  - { key: k7, post: c5, author: member:0, at: [10, "06:50"], body: "Tried it last night. Slept right through." }
+  - { key: k8, post: n3, author: sarah, at: [15, "08:10"], body: "Booked! Can't wait." }
+  - { key: k9, post: c7, author: member:5, at: [149, "09:00"], body: "I've got one, I'll bring it on Saturday." }
+
+events:
+  - key: inversions
+    group: circle
+    title: Inversions workshop
+    description: Headstands and forearm stands, step by step, with the wall. Two hours, all levels.
+    at: [-26, "13:00"]
+    minutes: 120
+    location: Studio 1, Swan River Yoga
+    going: [sarah, member:0, member:3]
+  - key: picnic
+    group: circle
+    title: End-of-year picnic
+    description: Bring a plate and a mat. Gentle stretch at 5, food at 6.
+    at: [-4, "17:00"]
+    minutes: 150
+    location: Kings Park, near the DNA Tower
+    going: [member:1, member:2, member:4]
