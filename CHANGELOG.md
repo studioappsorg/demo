@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.9
+
+- The Members' Circle's third rule is one rule again (its comma had split it in two).
+
 ## 0.2.8
 
 - **Groups joins the demo** (Groups 0.5.0): Swan River Yoga's public *Studio News* group, readable
