@@ -176,6 +176,14 @@ def test_inbox(settings: Settings) -> None:
     people = run(settings)["apps"]["contact"]["records"]["people"]
     emails = {p["email"] for p in people}
     assert {"member@swanriveryoga.example", "megan.price@coastline-eng.example"} <= senders & emails
+    # A few events and files, each in one of the mailboxes, with what Inbox needs.
+    assert any(e["title"] == "Team meeting" and e["repeat"]["days"] == ["mo"] for e in doc["events"])
+    for e in doc["events"]:
+        assert e["mailbox"] in boxes and e["start"] < e["end"] and e["time_zone"] == "Australia/Perth"
+    paths = {f["path"] for f in doc["files"] if f["mailbox"] == "hello"}
+    assert "Timetable/Weekly timetable.csv" in paths and any(p.startswith("Pose sheets/") for p in paths)
+    assert all(f["mailbox"] in boxes and f["text"] and "/" in f["path"] for f in doc["files"])
+    assert len({f["key"] for f in doc["files"]}) == len(doc["files"])
 
 
 def test_every_app_that_builds_as_someone_knows_who(settings: Settings) -> None:

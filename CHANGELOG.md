@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- **Inbox's calendars and files** (Inbox 0.11.0): Swan River Yoga's team meeting is in hello@'s
+  calendar every Monday, the studio is closed for a deep clean one afternoon, Priya has physio and
+  a training day, and Jordan the month-end books. hello@'s files have the weekly timetable, six pose
+  sheets, the cancellation and first-class policies and some social media ideas; Priya has her
+  class plan. Instructors' classes reach their calendars from Bookings itself. Format:
+  `events` and `files` in `docs/formats/inbox.md`.
+
 ## 0.2.9
 
 - The Members' Circle's third rule is one rule again (its comma had split it in two).
